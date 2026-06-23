@@ -1,0 +1,3258 @@
+<!-- TEST PATCH -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="rtl-mode">
+<head>
+  <script>
+  (function(){
+    var path = location.pathname;
+    var target = "index.html#all";
+    if(path.indexOf("branch-qotour") !== -1) target = "index.html#qotour";
+    else if(path.indexOf("branch-beltaj") !== -1) target = "index.html#beltaj";
+    else if(path.indexOf("branch-samatay") !== -1) target = "index.html#samatay";
+    location.replace(target);
+  })();
+  </script>
+  <meta charset="UTF-8">
+  <title>Pharma Financial Suite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- iOS Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pharma Finance">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#7A1020">
+  
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" sizes="57x57" href="assets/img/logo.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  
+  <!-- Prevent white flash before splash screen -->
+  <style>
+    html, body {
+      background: #FBF7F7 !important;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+  </style>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/login-pro.css">
+  <link rel="stylesheet" href="assets/css/branch-select-luxury.css">
+  <link rel="stylesheet" href="assets/css/luxury-ui.css">
+  <link rel="stylesheet" href="assets/css/forms-organized.css">
+  <link rel="stylesheet" href="assets/css/pharma-luxury-final.css">
+  <link rel="stylesheet" href="assets/css/header-table-restore.css">
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+    window.supabase = createClient(
+      "https://uyrmuqogqpkrzsgcfrzq.supabase.co",
+      "sb_publishable_IPaVb8SKTNqVExOVrDIQlA_gvsn1Xlg"
+    )
+  </script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('ServiceWorker registered:', registration);
+          })
+          .catch((error) => {
+            console.log('ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-background-pattern"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrapper">
+        <div class="splash-logo-ring"></div>
+        <div class="splash-logo-glow"></div>
+        <img src="assets/img/logo.png" alt="Logo" class="splash-logo">
+        <div class="splash-logo-shine"></div>
+      </div>
+      <div class="splash-title-wrapper">
+        <div class="splash-title">Pharma Financial Suite</div>
+        <div class="splash-subtitle">Premium Financial Management</div>
+      </div>
+      <div class="splash-loader-wrapper">
+        <div class="splash-progress-bar">
+          <div class="splash-progress-fill"></div>
+        </div>
+        <div class="splash-loader-text">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN - PROFESSIONAL SPLIT DESIGN -->
+  <div id="screen-login" class="screen active">
+    <section id="page-login">
+      <div class="pro-login-wrapper">
+        <!-- Left Side - Hero Background -->
+        <div class="pro-login-hero">
+          <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern"></div>
+            <div class="hero-shapes">
+              <div class="hero-shape shape-1"></div>
+              <div class="hero-shape shape-2"></div>
+              <div class="hero-shape shape-3"></div>
+            </div>
+            <div class="hero-glow"></div>
+          </div>
+          <div class="hero-content">
+            <div class="hero-logo">
+              <img src="assets/img/logo.png" alt="Logo" class="hero-logo-img">
+              <div class="hero-logo-ring"></div>
+            </div>
+            <h1 class="hero-title" data-i18n="systemName">
+              <span class="hero-title-main">Dr. Magdy Hamdan</span>
+              <span class="hero-title-sub">Pharmacies</span>
+            </h1>
+            <p class="hero-description" data-i18n="systemSubtitle">
+              Financial Management System
+            </p>
+            <div class="hero-features">
+              <div class="hero-feature">
+                <div class="hero-feature-icon">🏢</div>
+                <div class="hero-feature-text">
+                  <div class="hero-feature-title">Multi-Branch</div>
+                  <div class="hero-feature-desc">Treasury Management</div>
+                </div>
+              </div>
+              <div class="hero-feature">
+                <div class="hero-feature-icon">👥</div>
+                <div class="hero-feature-text">
+                  <div class="hero-feature-title">Suppliers</div>
+                  <div class="hero-feature-desc">House Wallet</div>
+                </div>
+              </div>
+              <div class="hero-feature">
+                <div class="hero-feature-icon">🌐</div>
+                <div class="hero-feature-text">
+                  <div class="hero-feature-title">Arabic-First</div>
+                  <div class="hero-feature-desc">Workflow</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Side - Login Form -->
+        <div class="pro-login-form-side">
+          <div class="pro-login-form-container">
+            <div class="pro-form-header">
+              <h2 class="pro-form-title" data-i18n="signIn">Welcome Back</h2>
+              <p class="pro-form-subtitle" data-i18n="secureAccess">
+                Sign in to access your workspace
+              </p>
+            </div>
+            
+            <form id="login-form" class="pro-login-form">
+              <div class="pro-form-group">
+                <label class="pro-form-label" data-i18n="username">
+                  <span class="pro-label-icon">👤</span>
+                  <span>Username</span>
+                </label>
+                <div class="pro-input-wrapper">
+                  <input 
+                    id="login-username" 
+                    type="text" 
+                    autocomplete="off" 
+                    class="pro-form-input"
+                    data-i18n-placeholder="username" 
+                    placeholder="Enter your username"
+                  >
+                  <div class="pro-input-focus-line"></div>
+                </div>
+              </div>
+              
+              <div class="pro-form-group">
+                <label class="pro-form-label" data-i18n="password">
+                  <span class="pro-label-icon">🔒</span>
+                  <span>Password</span>
+                </label>
+                <div class="pro-input-wrapper">
+                  <input 
+                    id="login-password" 
+                    type="password" 
+                    class="pro-form-input"
+                    data-i18n-placeholder="password" 
+                    placeholder="Enter your password"
+                  >
+                  <div class="pro-input-focus-line"></div>
+                </div>
+              </div>
+              
+              <!-- Face ID / Touch ID Button -->
+              <button type="button" id="faceid-login-btn" class="pro-faceid-button" style="display: none;">
+                <span class="pro-faceid-icon">🔐</span>
+                <span class="pro-faceid-text">Face ID / Touch ID</span>
+              </button>
+              
+              <button type="submit" class="pro-submit-button" data-i18n="enterWorkspace">
+                <span class="pro-btn-text">Sign In</span>
+                <span class="pro-btn-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </span>
+                <div class="pro-btn-ripple"></div>
+              </button>
+            </form>
+            
+            <div class="pro-form-footer" data-i18n="firstTime">
+              <div class="pro-footer-icon">ℹ️</div>
+              <p class="pro-footer-text">
+                <span data-i18n="firstTime">First time? Use any username, it will be stored locally on this device only.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- APP SCREEN -->
+  <div id="screen-app" class="screen">
+    <!-- Branch Selection Screen -->
+    <section id="page-branch-select" class="full-branch-select">
+      <div class="branch-shell">
+        <div class="branch-panel">
+          <img src="assets/img/logo.png" class="app-logo-large" alt="App Logo">
+          <h1 class="branch-picker-title" data-i18n="branchSelectTitle">Select Branch</h1>
+          <p class="branch-picker-subtitle" data-i18n="branchSelectSubtitle">Choose a pharmacy branch or home wallet</p>
+          <div class="branch-grid" id="branch-select-buttons">
+            <!-- Buttons will be generated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="operation-modal-root" class="operation-modal-root" aria-hidden="true">
+      <div class="operation-modal-backdrop" id="operation-modal-backdrop" aria-hidden="true"></div>
+      <div class="operation-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="operation-modal-title">
+        <header class="operation-modal-header">
+          <h2 id="operation-modal-title" class="operation-modal-title">—</h2>
+          <button type="button" class="operation-modal-close" id="operation-modal-close-btn" aria-label="إغلاق">&times;</button>
+        </header>
+        <div id="operation-modal-body" class="operation-modal-body"></div>
+      </div>
+    </div>
+    <!-- App Shell -->
+    <div id="app-shell" class="app-shell">
+      <header class="app-header">
+        <button id="btn-sidebar-toggle" class="header-menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+        <div class="header-left">
+          <img id="app-logo" src="assets/img/logo.png" alt="Logo" class="app-logo">
+          <div class="header-titles">
+            <div class="header-system-name" data-i18n="systemName">Dr. Magdy Hamdan Pharmacies</div>
+            <div class="header-system-subtitle" data-i18n="systemSubtitle">Financial Management System</div>
+          </div>
+        </div>
+        <div class="header-center">
+          <span class="header-branch-label" data-i18n="currentBranchLabel">Current branch:</span>
+          <div class="branch-dropdown-container">
+            <span id="branch-name-label" class="branch-pill branch-pill-clickable" style="cursor: pointer;" data-i18n="none">None</span>
+            <div class="branch-dropdown-menu">
+              <a href="index.html" class="branch-dropdown-item">All Branches</a>
+              <a href="branch-qotour.html" class="branch-dropdown-item">Qotour</a>
+              <a href="branch-beltaj.html" class="branch-dropdown-item">Beltaj</a>
+              <a href="branch-samatay.html" class="branch-dropdown-item">Samatay</a>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-user-avatar">M</div>
+          <button id="btn-logout" class="header-icon-btn" type="button" data-i18n="logout">⏏ <span data-i18n="logout">Logout</span></button>
+        </div>
+      </header>
+      <div class="app-body">
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+      <nav class="app-sidebar" id="app-sidebar">
+        <div class="sidebar-search-box">
+          <input type="text" id="sidebar-search" class="sidebar-search" placeholder="ابحث عن صفحة...">
+        </div>
+        <div class="sidebar-brand">
+          <div class="mini-logo">P</div>
+          <div>
+            <div class="sidebar-title-main" data-i18n="pharmaFinanceConsole">Pharma Finance Console</div>
+            <div class="sidebar-title-sub" data-i18n="branchesTreasurySuppliers">Branches · Treasury · Suppliers</div>
+          </div>
+        </div>
+        <div class="sidebar-groups">
+          <div class="sidebar-group open" data-sidebar-group="pharmacy">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">🏠</span>
+              <span class="sidebar-label" data-i18n="navDashboard">Dashboard</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-dashboard">
+                <span data-i18n="branchDashboard">Branch Dashboard</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-group" data-sidebar-group="pharmacy">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">⚡</span>
+              <span class="sidebar-label" data-i18n="dailyQuickEntry">الإدخال اليومي السريع</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-daily-quick-entry">
+                <span data-i18n="dailyQuickEntry">الإدخال اليومي السريع</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-pending-payments">
+                <span data-i18n="pendingPayments">إدارة المعلقات</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-group" data-sidebar-group="pharmacy">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">💰</span>
+              <span class="sidebar-label" data-i18n="navSales">Sales</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-sales-entry">
+                <span data-i18n="todaySales">Sales Entry</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-sales-report">
+                <span data-i18n="salesReport">Sales Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-group" data-sidebar-group="pharmacy">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">📦</span>
+              <span class="sidebar-label" data-i18n="navPurchases">Purchases</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-purch-invoice">
+                <span data-i18n="purchaseInvoice">Purchase Invoice</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-purch-return">
+                <span data-i18n="purchaseReturn">Purchase Return</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-purch-report">
+                <span data-i18n="purchaseReport">Purchase Report</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-purch-returns-report">
+                <span data-i18n="purchaseReturnsReport">Purchase Returns Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-group" data-sidebar-group="pharmacy">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">👥</span>
+              <span class="sidebar-label" data-i18n="navSuppliers">Suppliers</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-sup-manage">
+                <span data-i18n="addManageSupplier">Add / Manage Supplier</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-sup-statement">
+                <span data-i18n="supplierStatement">Supplier Statement</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-sup-monthly">
+                <span data-i18n="suppliersMonthlySummary">Suppliers Monthly Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-group" data-sidebar-group="pharmacy">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">🏦</span>
+              <span class="sidebar-label" data-i18n="accounts">Accounts</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-cash-out">
+                <span data-i18n="treasuryCashOut">Treasury / Cash Out</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-expenses-report">
+                <span data-i18n="expensesReport">Expenses Report</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-profit-analysis">
+                <span data-i18n="financialReports">Financial Reports</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-inventory">
+                <span data-i18n="openCloseStock">Open / Close Stock</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-group" data-sidebar-group="home">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">🏡</span>
+              <span class="sidebar-label" data-i18n="homeHouse">Home / House</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-home-dashboard">
+                <span data-i18n="homeWalletDashboard">Home Wallet Dashboard</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-home-benef">
+                <span data-i18n="beneficiaries">Beneficiaries</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-home-exp">
+                <span data-i18n="houseExpenses">House Expenses</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-home-report">
+                <span data-i18n="homeExpensesReport">Home Expenses Report</span>
+              </button>
+            </div>
+          </div>
+          <div class="sidebar-group" data-sidebar-group="system">
+            <button class="sidebar-group-header" type="button">
+              <span class="sidebar-icon">⚙</span>
+              <span class="sidebar-label" data-i18n="settings">Settings</span>
+              <span class="sidebar-chevron">▾</span>
+            </button>
+            <div class="sidebar-group-body">
+              <button class="sidebar-item" type="button" data-page-id="page-settings">
+                <span data-i18n="systemSettingsPage">System Settings Page</span>
+              </button>
+              <button class="sidebar-item" type="button" data-page-id="page-users" id="sidebar-users">
+                <span data-i18n="manageUsers">Manage Users</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="app-main">
+
+        <div class="workspace">
+
+          <!-- DASHBOARD -->
+          <section id="page-dashboard" class="page">
+            <div class="page-inner">
+              <!-- Combined Header & Filters Card -->
+              <div class="section-box dashboard-filters dash-toolbar-card">
+                <div class="dashboard-filter-header dash-toolbar-head">
+                  <div>
+                    <h3 class="filter-title dash-title" data-i18n="branchDashboard">Branch Dashboard</h3>
+                    <p class="filter-subtitle dash-subtitle" data-i18n="financialAnalysis">Overview of today's performance and key metrics</p>
+                  </div>
+                </div>
+                
+                <div class="dashboard-filter-controls dash-toolbar-dates">
+                  <div class="field">
+                    <label data-i18n="fromDate">From Date</label>
+                    <div class="control">
+                      <input type="date" id="dashboard-from-date">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">To Date</label>
+                    <div class="control">
+                      <input type="date" id="dashboard-to-date">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dash-toolbar-actions">
+                  <button class="btn-print-page btn btn-primary btn-print-primary" onclick="printDashboard()">
+                    <span class="icon">🖨</span>
+                    <span data-i18n="printPageLabel">Print</span>
+                  </button>
+                </div>
+
+                <div class="filter-actions dash-toolbar-quick">
+                  <button type="button" class="btn btn-outline quick-filter" id="dashboard-filter-today" data-i18n="today">Today</button>
+                  <button type="button" class="btn btn-outline quick-filter" id="dashboard-filter-month" data-i18n="thisMonth">This Month</button>
+                  <button type="button" class="btn btn-outline quick-filter" id="dashboard-filter-year" data-i18n="thisYear">This Year</button>
+                </div>
+              </div>
+
+              <!-- KPI Cards Grid -->
+              <div class="dashboard-kpi-grid">
+                <!-- Sales -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="salesCol">المبيعات</span>
+                    <div class="kpi-icon">💰</div>
+                  </div>
+                  <div class="kpi-value" id="sum-sales">0.00</div>
+                </div>
+                
+                <!-- Purchases -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="purchases">المشتريات</span>
+                    <div class="kpi-icon">📦</div>
+                  </div>
+                  <div class="kpi-value" id="sum-purchases">0.00</div>
+                </div>
+                
+                <!-- Expenses -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="expenses">المصروفات</span>
+                    <div class="kpi-icon">💸</div>
+                  </div>
+                  <div class="kpi-value" id="sum-expenses">0.00</div>
+                </div>
+                
+                <!-- Net Profit -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="netProfit">الربح الصافي</span>
+                    <div class="kpi-icon">📈</div>
+                  </div>
+                  <div class="kpi-value" id="profit-net">0.00</div>
+                </div>
+              </div>
+
+              <!-- 2-Column Layout: Right Summary + Left Suppliers -->
+              <div class="dashboard-grid">
+                <!-- LEFT: Suppliers Table -->
+                <div class="dashboard-panel panel-scrollable">
+                  <h3 class="dashboard-panel-title" style="margin-bottom: 16px;" data-i18n="supplierAnalysis">تحليل الموردين للفترة المحددة</h3>
+                  <div class="table-responsive">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                      <thead>
+                        <tr style="background: var(--bg-soft);">
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: right; font-weight: 600;" data-i18n="supplierNameCol">اسم المورد</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="openingBalanceCol">أول المدة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodPurchases">مشتريات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodPayments">تسديدات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodReturns">مرتجعات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="remainingBalance">الرصيد المتبقي</th>
+                        </tr>
+                      </thead>
+                      <tbody id="branch-dashboard-suppliers-body">
+                        <tr>
+                          <td colspan="6" style="text-align: center; padding: 20px; color: var(--muted);" data-i18n="choosePeriod">اختر فترة لعرض البيانات</td>
+                        </tr>
+                      </tbody>
+                      <tfoot>
+                        <tr style="background: var(--bg-soft); font-weight: 600;">
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: right;" data-i18n="total">الإجمالي</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="sumOpeningBalance">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="sumPeriodPurchases">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="sumPeriodPayments">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="sumPeriodReturns">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="sumClosingBalance">0.00</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- RIGHT: Summary Panel -->
+                <div class="dashboard-panel">
+                  <h3 class="dashboard-panel-title" style="margin-bottom: 8px;" data-i18n="summaryReport">التـقـريـر المـلـخـص</h3>
+                  <p style="font-size: 12px; color: var(--muted); margin-bottom: 16px;" data-i18n="periodSummary">ملخص نتائج الفترة المحددة</p>
+                  <div class="summary-box">
+                    <div class="summary-row">
+                      <span data-i18n="transferToExternalTreasury">تحويل للخزينة الخارجية</span>
+                      <span id="sum-out-transfer">0.00</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row">
+                      <span data-i18n="grossProfit">الربح الإجمالي</span>
+                      <span id="profit-basic">0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                      <span data-i18n="remainingProfit">الربح المتبقي</span>
+                      <span id="remaining-profit">0.00</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row">
+                      <span data-i18n="stockDifference">فرق المخزون</span>
+                      <span id="stock-diff">0.00</span>
+                    </div>
+
+                    <div class="summary-row highlight">
+                      <span data-i18n="grossProfit">الربح الإجمالي</span>
+                      <span id="gp-value">0.00</span>
+                    </div>
+
+                    <div class="summary-row highlight">
+                      <span data-i18n="netProfit">الربح الصافي</span>
+                      <span id="np-value">0.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Print Section -->
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span data-i18n="branch">الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span data-i18n="printDate">تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title" data-i18n="printBranchDashboard">لوحة تحكم الفرع</h3>
+              </div>
+            </div>
+          </section>
+
+          <!-- ALL BRANCHES DASHBOARD -->
+          <section id="page-all-branches" class="page">
+            <div class="page-inner">
+              <!-- Combined Header & Filters Card -->
+              <div class="section-box dashboard-filters">
+                <div class="dashboard-filter-header">
+                  <div>
+                    <h3 class="filter-title" data-i18n="allBranchesDashboard">لوحة تحكم جميع الفروع</h3>
+                    <p class="filter-subtitle" data-i18n="allBranchesSubtitle">نظرة عامة مجمعة على أداء الفروع</p>
+                  </div>
+                  <div class="header-actions">
+                    <button class="btn-print-page btn btn-outline" onclick="printAllBranchesPage()">
+                      <span class="icon">🖨</span>
+                      <span data-i18n="print">طباعة</span>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="dashboard-filter-controls">
+                  <!-- Branch Selection -->
+                  <div class="field branch-select-field">
+                    <label data-i18n="selectBranchLabel">اختر الفرع:</label>
+                    <select id="all-branches-branch-select">
+                      <option value="ALL">جميع الفروع</option>
+                    </select>
+                  </div>
+                  
+                  <!-- Date Range Filter -->
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="all-branches-from-date">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="all-branches-to-date">
+                  </div>
+                  <div class="filter-actions">
+                    <button type="button" class="btn btn-outline quick-filter" id="all-branches-filter-today" data-i18n="today">اليوم</button>
+                    <button type="button" class="btn btn-outline quick-filter" id="all-branches-filter-month" data-i18n="thisMonth">هذا الشهر</button>
+                    <button type="button" class="btn btn-outline quick-filter" id="all-branches-filter-year" data-i18n="thisYear">هذه السنة</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KPI Cards Grid -->
+              <div class="dashboard-kpi-grid">
+                <!-- Sales -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="salesCol">المبيعات</span>
+                    <div class="kpi-icon">💰</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-sum-sales">0.00</div>
+                </div>
+                
+                <!-- Purchases -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="purchases">المشتريات</span>
+                    <div class="kpi-icon">📦</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-sum-purchases">0.00</div>
+                </div>
+                
+                <!-- Expenses -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="expenses">المصروفات</span>
+                    <div class="kpi-icon">💸</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-sum-expenses">0.00</div>
+                </div>
+                
+                <!-- Net Profit -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="netProfit">الربح الصافي</span>
+                    <div class="kpi-icon">📈</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-profit-net">0.00</div>
+                </div>
+              </div>
+
+              <!-- 2-Column Layout: Right Summary + Left Suppliers -->
+              <div class="dashboard-grid">
+                <!-- LEFT: Suppliers Table -->
+                <div class="dashboard-panel panel-scrollable">
+                  <h3 class="dashboard-panel-title" style="margin-bottom: 16px;" data-i18n="supplierAnalysis">تحليل الموردين للفترة المحددة</h3>
+                  <div class="table-responsive">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                      <thead>
+                        <tr style="background: var(--bg-soft);">
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: right; font-weight: 600;" data-i18n="supplierNameCol">اسم المورد</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="openingBalanceCol">أول المدة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodPurchases">مشتريات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodPayments">تسديدات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodReturns">مرتجعات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="remainingBalance">الرصيد المتبقي</th>
+                        </tr>
+                      </thead>
+                      <tbody id="all-branches-suppliers-body">
+                        <tr>
+                          <td colspan="6" style="text-align: center; padding: 20px; color: var(--muted);" data-i18n="choosePeriod">اختر فترة لعرض البيانات</td>
+                        </tr>
+                      </tbody>
+                      <tfoot>
+                        <tr style="background: var(--bg-soft); font-weight: 600;">
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: right;" data-i18n="total">الإجمالي</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-opening">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-purchases">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-payments">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-returns">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-closing">0.00</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- RIGHT: Summary Card -->
+                <div class="dashboard-panel">
+                  <h3 class="dashboard-panel-title" style="margin-bottom: 8px;" data-i18n="summaryReportAllBranches">التقرير الملخص (جميع الفروع)</h3>
+                  <div class="summary-box">
+                    <div class="summary-row">
+                      <span data-i18n="transferToExternalTreasury">تحويل للخزينة الخارجية</span>
+                      <span id="all-branches-sum-out-transfer">0.00</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row">
+                      <span data-i18n="grossProfit">الربح الإجمالي</span>
+                      <span id="all-branches-profit-basic">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                      <span data-i18n="remainingProfit">الربح المتبقي</span>
+                      <span id="all-branches-remaining-profit">0.00</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row">
+                      <span data-i18n="stockDifference">فرق المخزون</span>
+                      <span id="all-branches-stock-diff">0.00</span>
+                    </div>
+                    <div class="summary-row highlight">
+                      <span data-i18n="grossProfit">الربح الإجمالي</span>
+                      <span id="all-branches-gp-value">0.00</span>
+                    </div>
+                    <div class="summary-row highlight">
+                      <span data-i18n="netProfit">الربح الصافي</span>
+                      <span id="all-branches-np-value">0.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- USERS MANAGEMENT -->
+          <section id="page-users" class="page" data-page="users">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2 class="page-title">Users Management</h2>
+                <p class="page-subtitle">Add and modify user permissions</p>
+              </div>
+              <div class="page-header-actions">
+              </div>
+            </header>
+            <div class="page-inner page-body">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div style="margin-bottom: 1rem;">
+                    <button type="button" id="btn-user-new" class="btn btn-outline">New User</button>
+                  </div>
+                  <form id="form-user">
+                    <div class="field">
+                      <label>Username</label>
+                      <input id="user-username" type="text" autocomplete="off" required>
+                    </div>
+                    <div class="field">
+                      <label>Display Name</label>
+                      <input id="user-displayName" type="text" autocomplete="off" required>
+                    </div>
+                    <div class="field">
+                      <label>Role / Permission</label>
+                      <select id="user-role">
+                        <option value="cashier" data-i18n="cashierRole">كاشير (إضافة فقط)</option>
+                        <option value="viewer" data-i18n="viewerRole">عرض فقط</option>
+                        <option value="admin" data-i18n="adminRole">مدير (صلاحيات كاملة)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input id="user-active" type="checkbox" checked>
+                        Active
+                      </label>
+                    </div>
+                    <div class="field">
+                      <label>Password (can be left empty)</label>
+                      <input id="user-password" type="password" autocomplete="new-password">
+                    </div>
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-primary">Save User</button>
+                      <button type="button" id="btn-user-reset" class="btn btn-outline">Cancel</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card" style="padding:12px;">
+                <div class="section-title">Users List</div>
+                <div class="table-responsive">
+                  <table class="table" id="tbl-users">
+                    <thead>
+                      <tr>
+                        <th>Username</th>
+                        <th>Display Name</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>تاريخ الإنشاء</th>
+                        <th data-i18n="actions">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BRANCH PICKER -->
+          <section id="page-branch-picker" class="page active">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2 data-i18n="chooseBranch">Choose Branch</h2>
+                <p data-i18n="selectWorkingBranch">Select the working branch. "HOME" is for house wallet & beneficiaries.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="print-section">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                  <div>
+                    <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                    <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                  </div>
+                </div>
+                <div style="text-align: left;">
+                  <div class="print-meta-row">
+                    <span data-i18n="branch">الفرع:</span>
+                    <span id="print-branch-name"></span>
+                  </div>
+                  <div class="print-meta-row">
+                    <span data-i18n="printDate">تاريخ الطباعة:</span>
+                    <span id="print-date"></span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="print-title">Choose Branch</h3>
+            </div>
+            <div class="grid-2">
+              <div class="branch-card" data-branch="Qotour">
+                <div class="branch-name">Qotour</div>
+                <div class="branch-tag" data-i18n="mainPharmacyBranch">Main pharmacy branch</div>
+              </div>
+              <div class="branch-card" data-branch="Beltaj">
+                <div class="branch-name">Beltaj</div>
+                <div class="branch-tag" data-i18n="secondaryPharmacy">Secondary pharmacy</div>
+              </div>
+              <div class="branch-card" data-branch="Samatay">
+                <div class="branch-name">Samatay</div>
+                <div class="branch-tag" data-i18n="villagePharmacy">Village pharmacy</div>
+              </div>
+              <div class="branch-card" data-branch="HOME">
+                <div class="branch-name">HOME</div>
+                <div class="branch-tag" data-i18n="houseWalletMonthlyBeneficiaries">House wallet & monthly beneficiaries</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SALES ENTRY -->
+          <section id="page-sales-entry" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>💊 <span data-i18n="todaySales">Today Sales</span></h2>
+                <p data-i18n="registerDailySales">Register daily sales per branch. Cash will increase treasury.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div class="field">
+                    <label for="salesDate">التاريخ</label>
+                    <input id="salesDate" type="date" />
+                  </div>
+                  
+                  <div class="field">
+                    <label for="salesAmount">المبلغ</label>
+                    <input id="salesAmount" type="number" step="0.01" placeholder="0.00" />
+                  </div>
+                  
+                  <div class="field">
+                    <label for="salesNotes">ملاحظات</label>
+                    <input id="salesNotes" type="text" placeholder="ملاحظات اختيارية" />
+                  </div>
+                  
+                  <div class="form-actions">
+                    <button id="addSaleBtn" type="submit" form="form-sale-entry" class="btn btn-primary">
+                      إضافة مبيعة
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-sale-entry" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">إدخال المبيعات</h3>
+              </div>
+            </div>
+          </section>
+
+          <!-- DAILY QUICK ENTRY -->
+          <section id="page-daily-quick-entry" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>⚡ <span data-i18n="dailyQuickEntry">الإدخال اليومي السريع</span></h2>
+                <p data-i18n="dailyQuickEntryDesc">إدخال سريع لجميع المعاملات اليومية في مكان واحد</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <!-- Date Field (Single for all) -->
+              <div class="form-page-card" style="margin-bottom: 20px;">
+                <div class="field" style="max-width: 300px;">
+                  <label for="daily-entry-date" style="font-size: 1.1em; font-weight: bold;">📅 التاريخ</label>
+                  <input id="daily-entry-date" type="date" style="font-size: 1.1em; padding: 10px;" />
+                </div>
+              </div>
+
+              <!-- Single Table Layout -->
+              <div class="form-page-card">
+                <table class="table" style="width: 100%; border-collapse: collapse;">
+                  <thead>
+                    <tr style="background: #f3f4f6;">
+                      <th style="padding: 15px; text-align: right; border: 1px solid #e5e7eb;">النوع</th>
+                      <th style="padding: 15px; text-align: right; border: 1px solid #e5e7eb;">الحقول</th>
+                      <th style="padding: 15px; text-align: center; border: 1px solid #e5e7eb;">الإجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Sales Row -->
+                    <tr>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top; width: 150px;">
+                        <strong style="font-size: 1.1em;">💰 المبيعات</strong>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-sales-amount">المبلغ</label>
+                            <input id="daily-sales-amount" type="number" step="0.01" placeholder="0.00" />
+                          </div>
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-sales-notes">ملاحظات</label>
+                            <input id="daily-sales-notes" type="text" placeholder="اختياري" />
+                          </div>
+                        </div>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: middle; text-align: center;">
+                        <button id="btn-add-daily-sale" type="button" class="btn btn-primary">إضافة</button>
+                      </td>
+                    </tr>
+
+                    <!-- Purchases Row -->
+                    <tr>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top;">
+                        <strong style="font-size: 1.1em;">📦 المشتريات</strong>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-purchase-supplier">المورد</label>
+                            <select id="daily-purchase-supplier">
+                              <option value="">-- اختر مورد --</option>
+                            </select>
+                          </div>
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-purchase-paytype">نوع الدفع</label>
+                            <select id="daily-purchase-paytype">
+                              <option value="credit" selected>آجل</option>
+                              <option value="cash">نقدي</option>
+                            </select>
+                          </div>
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-purchase-amount">المبلغ</label>
+                            <input id="daily-purchase-amount" type="number" step="0.01" placeholder="0.00" />
+                          </div>
+                        </div>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: middle; text-align: center;">
+                        <button id="btn-add-daily-purchase" type="button" class="btn btn-primary">إضافة</button>
+                      </td>
+                    </tr>
+
+                    <!-- Expenses Row -->
+                    <tr>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top;">
+                        <strong style="font-size: 1.1em;">💸 المصروفات</strong>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-expense-amount">المبلغ</label>
+                            <input id="daily-expense-amount" type="number" step="0.01" placeholder="0.00" />
+                          </div>
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-expense-category">نوع المصروف</label>
+                            <select id="daily-expense-category">
+                              <option value="operatingExpense">مصروف تشغيلي</option>
+                              <option value="supplierPayment">دفع مورد</option>
+                              <option value="transferToHome">تحويل للبيت</option>
+                              <option value="other">أخرى</option>
+                            </select>
+                          </div>
+                          <div class="field" style="margin: 0;" id="daily-expense-supplier-wrapper">
+                            <label for="daily-expense-supplier">المورد</label>
+                            <select id="daily-expense-supplier">
+                              <option value="">-- اختر مورد --</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="field" style="margin-top: 10px;">
+                          <label for="daily-expense-notes">ملاحظات</label>
+                          <input id="daily-expense-notes" type="text" placeholder="اختياري" />
+                        </div>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: middle; text-align: center;">
+                        <button id="btn-add-daily-expense" type="button" class="btn btn-primary">إضافة</button>
+                      </td>
+                    </tr>
+
+                    <!-- Pending Payments Row -->
+                    <tr style="background: #fef3c7;">
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top;">
+                        <strong style="font-size: 1.1em; color: #f59e0b;">⏳ المعلقات</strong>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: top;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-pending-amount">المبلغ</label>
+                            <input id="daily-pending-amount" type="number" step="0.01" placeholder="0.00" />
+                          </div>
+                          <div class="field" style="margin: 0;">
+                            <label for="daily-pending-supplier">المورد</label>
+                            <select id="daily-pending-supplier">
+                              <option value="">-- بدون مورد --</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="field" style="margin-top: 10px;">
+                          <label for="daily-pending-notes">ملاحظات</label>
+                          <input id="daily-pending-notes" type="text" placeholder="مثال: محجوز لدفع فاتورة..." />
+                        </div>
+                      </td>
+                      <td style="padding: 15px; border: 1px solid #e5e7eb; vertical-align: middle; text-align: center;">
+                        <button id="btn-add-daily-pending" type="button" class="btn" style="background: #f59e0b; color: white;">إضافة</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Treasury Comparison Table -->
+              <div class="form-page-card" style="margin-top: 20px; background: #f9fafb;">
+                <h3 style="margin-top: 0;">💰 مقارنة الخزنة</h3>
+                <table class="table" style="width: 100%; border-collapse: collapse;">
+                  <thead>
+                    <tr style="background: #e5e7eb;">
+                      <th style="padding: 12px; text-align: right; border: 1px solid #d1d5db;">البند</th>
+                      <th style="padding: 12px; text-align: center; border: 1px solid #d1d5db;">قبل الإدخال</th>
+                      <th style="padding: 12px; text-align: center; border: 1px solid #d1d5db;">بعد الإدخال</th>
+                      <th style="padding: 12px; text-align: center; border: 1px solid #d1d5db;">الفرق</th>
+                    </tr>
+                  </thead>
+                  <tbody id="treasury-comparison-tbody">
+                    <tr>
+                      <td style="padding: 12px; border: 1px solid #d1d5db;"><strong>رصيد أول اليوم</strong></td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-before-opening">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-after-opening">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-diff-opening">0.00</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 12px; border: 1px solid #d1d5db;"><strong>+ المبيعات</strong></td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-before-sales">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-after-sales">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-diff-sales">0.00</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 12px; border: 1px solid #d1d5db;"><strong>- المشتريات النقدية</strong></td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-before-purchases">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-after-purchases">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-diff-purchases">0.00</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 12px; border: 1px solid #d1d5db;"><strong>- المصروفات</strong></td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-before-expenses">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-after-expenses">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-diff-expenses">0.00</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 12px; border: 1px solid #d1d5db;"><strong>- المعلقات</strong></td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-before-pending">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-after-pending">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center;" id="treasury-diff-pending">0.00</td>
+                    </tr>
+                    <tr style="background: #dbeafe; font-weight: bold;">
+                      <td style="padding: 12px; border: 1px solid #d1d5db;"><strong>= الرصيد النهائي</strong></td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center; font-size: 1.1em;" id="treasury-before-final">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center; font-size: 1.1em;" id="treasury-after-final">0.00</td>
+                      <td style="padding: 12px; border: 1px solid #d1d5db; text-align: center; font-size: 1.1em;" id="treasury-diff-final">0.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- PENDING PAYMENTS MANAGEMENT -->
+          <section id="page-pending-payments" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>⏳ <span data-i18n="pendingPayments">إدارة المعلقات</span></h2>
+                <p data-i18n="pendingPaymentsDesc">عرض وإدارة الأموال المعلقة والمحجوزة للموردين</p>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div style="margin-bottom: 20px;">
+                <div class="field" style="display: inline-block; margin-right: 10px;">
+                  <label>فلترة حسب الحالة:</label>
+                  <select id="pending-filter-status" style="min-width: 150px;">
+                    <option value="all">الكل</option>
+                    <option value="pending" selected>معلق</option>
+                    <option value="paid">مدفوع</option>
+                    <option value="cancelled">ملغي</option>
+                  </select>
+                </div>
+                <button id="btn-refresh-pending" type="button" class="btn btn-outline">🔄 تحديث</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table" id="tbl-pending-payments">
+                  <thead>
+                    <tr>
+                      <th>التاريخ</th>
+                      <th>المبلغ</th>
+                      <th>المورد</th>
+                      <th>الحالة</th>
+                      <th>ملاحظات</th>
+                      <th>الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div style="margin-top: 20px; padding: 15px; background: #f9fafb; border-radius: 8px;">
+                <h4>إجمالي المعلقات النشطة:</h4>
+                <div style="font-size: 1.5em; font-weight: bold; color: #f59e0b;" id="pending-total-active">0.00</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Modal for settling pending payment -->
+          <div id="settle-pending-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 500px;">
+              <div class="modal-header">
+                <h3>تسوية معلقة - اختر وجهة الصرف</h3>
+                <span class="modal-close" onclick="closeSettlePendingModal()">&times;</span>
+              </div>
+              <div class="modal-body">
+                <div class="field">
+                  <label>نوع الصرف</label>
+                  <select id="settle-pending-type">
+                    <option value="supplierPayment">سداد مورد</option>
+                    <option value="operatingExpense">مصروفات تشغيلية</option>
+                    <option value="transferToHome">تحويل للمنزل (سحب أرباح)</option>
+                    <option value="branch_transfer" id="settle-branch-transfer-option" style="display:none;">تحويل لفرع</option>
+                  </select>
+                </div>
+                <div id="settle-pending-supplier-wrapper" class="field">
+                  <label>المورد</label>
+                  <select id="settle-pending-supplier"></select>
+                </div>
+                <div id="settle-pending-expense-category-wrapper" class="field" style="display:none;">
+                  <label>نوع المصروف</label>
+                  <select id="settle-pending-expense-category">
+                    <option value="">اختر نوع المصروف</option>
+                    <option value="electricity">كهرباء</option>
+                    <option value="rent">إيجار</option>
+                    <option value="salary">مرتب</option>
+                    <option value="maintenance">صيانة</option>
+                    <option value="other">أخرى</option>
+                  </select>
+                </div>
+                <div id="settle-pending-target-branch-wrapper" class="field" style="display:none;">
+                  <label>الفرع المحوَّل إليه</label>
+                  <select id="settle-pending-target-branch">
+                    <option value="">اختر الفرع</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ملاحظات (اختياري)</label>
+                  <input type="text" id="settle-pending-notes" placeholder="ملاحظات إضافية">
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeSettlePendingModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="confirmSettlePendingPayment()">تأكيد التسوية</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SALES REPORT -->
+          <section id="page-sales-report" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📊 <span data-i18n="salesReport">Sales Report</span></h2>
+                <p data-i18n="detailedDailyMonthly">Detailed / daily / monthly aggregation for sales.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <!-- Unified Filter Bar -->
+              <div class="report-filter-bar">
+                <div class="report-filter-bar-title" data-i18n="salesReport">تقرير المبيعات 📊</div>
+                <div class="report-quick-filters">
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="today" data-report="sales">اليوم</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="last7" data-report="sales">آخر 7 أيام</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="month" data-report="sales">هذا الشهر</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="year" data-report="sales">هذا العام</button>
+                  <button type="button" class="btn btn-outline quick-filter active" data-filter="custom" data-report="sales">مخصص</button>
+                </div>
+                <div class="report-filter-fields">
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="sales-report-from">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="sales-report-to">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="mode">نوع التقرير</label>
+                    <select id="sales-report-mode">
+                      <option value="detail" data-i18n="detail">تفصيلي</option>
+                      <option value="daily" data-i18n="dailySummary">ملخص يومي</option>
+                      <option value="monthly" data-i18n="monthlySummary">ملخص شهري</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="report-filter-actions">
+                  <button class="btn btn-primary" type="submit" form="form-sales-report">عرض</button>
+                  <button class="btn btn-outline" onclick="openSupplierPrintPreview()">طباعة</button>
+                </div>
+              </div>
+
+              <!-- Summary Card -->
+              <div class="report-summary-card" id="sales-report-summary" style="display:none;">
+                <div class="report-summary-title" data-i18n="summaryReport">التـقـريـر المـلـخـص</div>
+                <div class="report-summary-grid">
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">إجمالي المبيعات</div>
+                    <div class="report-summary-item-value" id="sales-report-total">0.00</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Report Table -->
+              <div class="report-table-container">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="periodDate">الفترة / التاريخ</th>
+                        <th>المبلغ</th>
+                        <th>ملاحظات</th>
+                        <th data-i18n="actions">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-sales-report"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <form id="form-sales-report" style="display:none;"></form>
+              <div class="print-section print-report-page">
+                <div class="print-header">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                      <div>
+                        <div class="print-header-main-title">Pharma Financial Suite</div>
+                        <div class="print-header-subtitle">Dr. Magdy Hamdan Pharmacies</div>
+                      </div>
+                    </div>
+                    <div class="print-header-meta" style="text-align: left;">
+                      <div><span data-i18n="branch">الفرع:</span> <strong id="print-branch-name"></strong></div>
+                      <div><span data-i18n="printDate">تاريخ الطباعة:</span> <strong id="print-date"></strong></div>
+                      <div><span data-i18n="period">الفترة:</span> <strong id="print-sales-period"></strong></div>
+                    </div>
+                  </div>
+                  <div class="print-header-report-title" data-i18n="salesReport">تقرير المبيعات</div>
+                </div>
+                <table class="report-table">
+                  <thead>
+                    <tr>
+                      <th>التاريخ / الفترة</th>
+                      <th>المبلغ</th>
+                      <th>ملاحظات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-sales-report-print"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- PURCHASE INVOICE -->
+          <section id="page-purch-invoice" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📦 <span data-i18n="purchaseInvoice">Purchase Invoice</span></h2>
+                <p data-i18n="recordSupplierPurchase">Record supplier purchase invoices. Cash invoices will reduce treasury.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div class="field">
+                    <label data-i18n="date">Date</label>
+                    <input type="date" id="purch-inv-date">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="supplier">Supplier</label>
+                    <select id="purch-inv-supplier"></select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="amount">Amount</label>
+                    <input type="number" id="purch-inv-amount" step="0.01">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="paymentType">Payment Type</label>
+                    <select id="purch-inv-paytype">
+                      <option value="cash" data-i18n="cash">Cash</option>
+                      <option value="credit" selected data-i18n="credit">Credit</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="notes">Notes</label>
+                    <input id="purch-inv-notes">
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" form="form-purch-invoice" data-i18n="addInvoice">Add Invoice</button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-purch-invoice" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">فاتورة شراء</h3>
+              </div>
+            </div>
+          </section>
+
+          <!-- PURCHASE RETURN -->
+          <section id="page-purch-return" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>↩ <span data-i18n="purchaseReturn">Purchase Return</span></h2>
+                <p data-i18n="returnLinkedSameDay">Return linked to same-day invoices for the same supplier.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div class="field">
+                    <label data-i18n="date">Date</label>
+                    <input type="date" id="purch-ret-date">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="supplier">Supplier</label>
+                    <select id="purch-ret-supplier"></select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="amount">Amount</label>
+                    <input type="number" id="purch-ret-amount" step="0.01">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="originalInvoiceType">Original Invoice Type</label>
+                    <select id="purch-ret-paytype">
+                      <option value="cash" data-i18n="cash">Cash</option>
+                      <option value="credit" data-i18n="credit" selected>Credit</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="notes">Notes</label>
+                    <input id="purch-ret-notes">
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" form="form-purch-return" data-i18n="addReturn">Add Return</button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-purch-return" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">إرجاع شراء</h3>
+              </div>
+            </div>
+          </section>
+
+          <!-- PURCHASE REPORT -->
+          <section id="page-purch-report" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📊 <span data-i18n="purchaseReport">Purchase Report</span></h2>
+                <p data-i18n="detailDailyMonthlyView">Detail / daily / monthly view including invoices, returns and net.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <!-- Unified Filter Bar -->
+              <div class="report-filter-bar">
+                <div class="report-filter-bar-title" data-i18n="purchaseReport">تقرير المشتريات 📊</div>
+                <div class="report-quick-filters">
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="today" data-report="purch">اليوم</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="last7" data-report="purch">آخر 7 أيام</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="month" data-report="purch">هذا الشهر</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="year" data-report="purch">هذا العام</button>
+                  <button type="button" class="btn btn-outline quick-filter active" data-filter="custom" data-report="purch">مخصص</button>
+                </div>
+                <div class="report-filter-fields">
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="purch-report-from">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="purch-report-to">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="supplier">المورد</label>
+                    <select id="purch-report-supplier"></select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="mode">نوع التقرير</label>
+                    <select id="purch-report-mode">
+                      <option value="detail" data-i18n="detail">تفصيلي</option>
+                      <option value="daily" data-i18n="dailyInvoicesReturnsNet">يومي (فواتير / إرجاعات / صافي)</option>
+                      <option value="monthly" data-i18n="monthlyInvoicesReturnsNet">شهري (فواتير / إرجاعات / صافي)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="report-filter-actions">
+                  <button class="btn btn-primary" type="submit" form="form-purch-report">عرض</button>
+                  <button class="btn btn-outline" onclick="printCurrentPage()">طباعة</button>
+                </div>
+              </div>
+
+              <!-- Summary Card -->
+              <div class="report-summary-card" id="purch-report-summary" style="display:none;">
+                <div class="report-summary-title" data-i18n="summaryReport">التـقـريـر المـلـخـص</div>
+                <div class="report-summary-grid">
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">إجمالي الفواتير</div>
+                    <div class="report-summary-item-value" id="purch-report-invoices-total">0.00</div>
+                  </div>
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">إجمالي المرتجعات</div>
+                    <div class="report-summary-item-value" id="purch-report-returns-total">0.00</div>
+                  </div>
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">الصافي بعد المرتجعات</div>
+                    <div class="report-summary-item-value" id="purch-report-net-total">0.00</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Report Table -->
+              <div class="report-table-container">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="periodDateCol">الفترة / التاريخ</th>
+                        <th>المورد</th>
+                        <th>إجمالي الفواتير</th>
+                        <th>إجمالي المرتجعات</th>
+                        <th>الصافي بعد المرتجعات</th>
+                        <th data-i18n="actions">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-purch-report"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <form id="form-purch-report" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span data-i18n="period">الفترة:</span>
+                      <span id="print-purch-period"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">تقرير المشتريات</h3>
+                <div class="section-box">
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th data-i18n="periodDateCol">الفترة / التاريخ</th>
+                          <th>المورد</th>
+                          <th>إجمالي الفواتير</th>
+                          <th>إجمالي المرتجعات</th>
+                          <th>الصافي بعد المرتجعات</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbl-purch-report-print"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PURCHASE RETURNS REPORT -->
+          <section id="page-purch-returns-report" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>↩ تقرير مرتجعات الشراء</h2>
+                <p data-i18n="purchaseReturnsDesc">عرض وتعديل وحذف مرتجعات الشراء حسب المورد والفترة</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span>طباعة</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <!-- Unified Filter Bar -->
+              <div class="report-filter-bar">
+                <div class="report-filter-bar-title" data-i18n="purchaseReturnsReport">تقرير مرتجعات الشراء ↩</div>
+                <div class="report-quick-filters">
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="today" data-report="returns">اليوم</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="last7" data-report="returns">آخر 7 أيام</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="month" data-report="returns">هذا الشهر</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="year" data-report="returns">هذا العام</button>
+                  <button type="button" class="btn btn-outline quick-filter active" data-filter="custom" data-report="returns">مخصص</button>
+                </div>
+                <div class="report-filter-fields">
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="returns-report-from">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="returns-report-to">
+                  </div>
+                  <div class="field">
+                    <label>المورد</label>
+                    <select id="returns-report-supplier">
+                      <option value="" data-i18n="allSuppliers">جميع الموردين</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="report-filter-actions">
+                  <button class="btn btn-primary" type="submit" form="form-returns-report">عرض</button>
+                  <button class="btn btn-outline" onclick="printCurrentPage()">طباعة</button>
+                </div>
+              </div>
+
+              <!-- Summary Card -->
+              <div class="report-summary-card" id="returns-report-summary" style="display:none;">
+                <div class="report-summary-title" data-i18n="summaryReport">التـقـريـر المـلـخـص</div>
+                <div class="report-summary-grid">
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">إجمالي المرتجعات</div>
+                    <div class="report-summary-item-value" id="returns-report-total">0.00</div>
+                  </div>
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">عدد المرتجعات</div>
+                    <div class="report-summary-item-value" id="returns-report-count">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Report Table -->
+              <div class="report-table-container">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>التاريخ</th>
+                        <th>المورد</th>
+                        <th>المبلغ</th>
+                        <th>نوع الدفع</th>
+                        <th>ملاحظات</th>
+                        <th data-i18n="actions">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-returns-report"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <form id="form-returns-report" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-returns-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span data-i18n="period">الفترة:</span>
+                      <span id="print-returns-period"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-returns-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">تقرير مرتجعات الشراء</h3>
+                <div class="section-box">
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>التاريخ</th>
+                          <th>المورد</th>
+                          <th>المبلغ</th>
+                          <th>نوع الدفع</th>
+                          <th>ملاحظات</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbl-returns-report-print"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUPPLIERS MANAGE -->
+          <section id="page-sup-manage" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>👥 <span data-i18n="suppliers">Suppliers</span></h2>
+                <p data-i18n="addSuppliersOpening">Add suppliers and opening balances (amount you already owe them).</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div class="field">
+                    <label data-i18n="name">Name</label>
+                    <input id="sup-name">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="code">Code</label>
+                    <input id="sup-code">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="openingBalance">Opening Balance (you owe him)</label>
+                    <input type="number" id="sup-opening" step="0.01">
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" form="form-sup-add" id="btn-sup-save" data-i18n="saveSupplier">Save Supplier</button>
+                    <button class="btn btn-outline" type="button" id="btn-sup-cancel" style="display:none;">Cancel</button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-sup-add" style="display:none;"></form>
+              <div class="section-box">
+                <div class="section-title" data-i18n="supplierOverview">Supplier Overview</div>
+                <div class="field">
+                  <label data-i18n="supplier">Supplier</label>
+                  <select id="sup-overview-select"></select>
+                </div>
+                <div id="sup-overview-card" style="margin-top:12px;"></div>
+              </div>
+              <div class="section-box">
+                <div class="section-title" data-i18n="suppliersList">Suppliers List</div>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="name">Name</th><th data-i18n="code">Code</th><th data-i18n="openingBalanceCol">Opening Balance</th><th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-sup-list"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUPPLIER STATEMENT -->
+          <section id="page-sup-statement" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📄 <span data-i18n="supplierStatement">Supplier Statement</span></h2>
+                <p data-i18n="statementIncludingPurchases">Statement including purchases, returns and payments.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <!-- Unified Filter Bar -->
+              <div class="report-filter-bar">
+                <div class="report-filter-bar-title" data-i18n="supplierStatement">كشف حساب مورد 📊</div>
+                <div class="report-quick-filters">
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="today" data-report="stmt">اليوم</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="last7" data-report="stmt">آخر 7 أيام</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="month" data-report="stmt">هذا الشهر</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="year" data-report="stmt">هذا العام</button>
+                  <button type="button" class="btn btn-outline quick-filter active" data-filter="custom" data-report="stmt">مخصص</button>
+                </div>
+                <div class="report-filter-fields">
+                  <div class="field">
+                    <label data-i18n="supplier">المورد</label>
+                    <select id="stmt-supplier"></select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="stmt-from">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="stmt-to">
+                  </div>
+                </div>
+                <div class="report-filter-actions">
+                  <button class="btn btn-primary" type="submit" form="form-sup-statement">عرض</button>
+                  <button class="btn btn-outline" onclick="printCurrentPage()">طباعة</button>
+                </div>
+              </div>
+
+              <!-- Summary Card -->
+              <div class="report-summary-card" id="stmt-report-summary" style="display:none;">
+                <div class="report-summary-title" data-i18n="summaryReport">التـقـريـر المـلـخـص</div>
+                <div class="report-summary-grid">
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">الرصيد الحالي</div>
+                    <div class="report-summary-item-value" id="stmt-report-balance">0.00</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Report Table -->
+              <div class="report-table-container">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>التاريخ</th>
+                        <th>النوع</th>
+                        <th>المبلغ</th>
+                        <th>ملاحظات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-sup-statement"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <form id="form-sup-statement" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span data-i18n="period">الفترة:</span>
+                      <span id="print-stmt-period"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">كشف حساب مورد</h3>
+                <div class="section-box">
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>التاريخ</th>
+                          <th>النوع</th>
+                          <th>المبلغ</th>
+                          <th>ملاحظات</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbl-sup-statement-print"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUPPLIERS MONTHLY SUMMARY -->
+          <section id="page-sup-monthly" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📊 <span data-i18n="suppliersMonthlySummary">Suppliers Monthly Summary</span></h2>
+                <p data-i18n="openingBalanceWithdrawals">Opening balance, withdrawals (invoices), returns, payments and remaining per supplier.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-card">
+                <div class="section-title" data-i18n="chooseMonth">Choose Month</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label data-i18n="branch">Branch</label>
+                    <input type="text" id="sup-monthly-branch" readonly>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="monthly">Month</label>
+                    <input type="month" id="sup-monthly-month">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" form="form-sup-monthly" data-i18n="generate">Generate</button>
+                </div>
+              </div>
+              <form id="form-sup-monthly" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title" data-i18n="suppliersMonthlySummary">ملخص الموردين الشهري</h3>
+                <div class="section-box">
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th data-i18n="supplierName">Supplier Name</th>
+                          <th data-i18n="openingBalance">Opening Balance</th>
+                          <th data-i18n="purchases">Purchases</th>
+                          <th data-i18n="returns">Returns</th>
+                          <th data-i18n="payments">Payments</th>
+                          <th data-i18n="closingBalance">Closing Balance</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbl-sup-monthly"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CASH OUT -->
+          <section id="page-cash-out" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>🏦 Accounts & Treasury</h2>
+                <p data-i18n="registerCashExpenses">Register cash expenses, supplier payments, transfers and profit withdrawals.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <h3 style="margin-bottom: 1rem; font-size: 1.1rem; font-weight: 600;">Treasury Opening Balance</h3>
+                  <p style="margin-bottom: 1rem; font-size: 0.875rem; color: var(--muted);">This balance is specific to the current branch and is used in calculating the final treasury balance.</p>
+                  <div class="field">
+                    <label>Opening Balance</label>
+                    <input type="number" id="treasury-opening-input" step="0.01">
+                  </div>
+                  <div class="form-actions">
+                    <button type="button" class="btn btn-primary" id="treasury-opening-save-btn">Save</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-page-container" style="margin-top: 1rem;">
+                <div class="form-page-card">
+                  <h3 style="margin-bottom: 1rem; font-size: 1.1rem; font-weight: 600;">Cash Out</h3>
+                  <div class="field">
+                    <label data-i18n="date">Date</label>
+                    <input type="date" id="cash-date">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="type">Type</label>
+                    <select id="cash-out-type">
+                      <option value="operatingExpense" data-i18n="operatingExpense">مصروفات تشغيلية</option>
+                      <option value="supplierPayment" data-i18n="supplierPayment">سداد مورد</option>
+                      <option value="transferToHome" data-i18n="transferToHome">تحويل للمنزل (سحب أرباح)</option>
+                      <option value="branch_transfer" id="branch-transfer-option" style="display:none;" data-i18n="branchTransfer">تحويل لفرع</option>
+                    </select>
+                  </div>
+                  <div id="expense-category-wrapper" class="field" style="display:none;">
+                    <label data-i18n="expenseType">نوع المصروف</label>
+                    <select id="expense-category">
+                      <option value="" data-i18n="chooseExpenseType">اختر نوع المصروف</option>
+                      <option value="electricity" data-i18n="electricity">كهرباء</option>
+                      <option value="rent" data-i18n="rent">إيجار</option>
+                      <option value="salary" data-i18n="salary">مرتب</option>
+                      <option value="maintenance" data-i18n="maintenance">صيانة</option>
+                      <option value="other" data-i18n="other">أخرى</option>
+                    </select>
+                  </div>
+                  <div id="cash-out-supplier-wrapper" class="field" style="display:none;">
+                    <label data-i18n="supplier">المورد</label>
+                    <select id="cash-out-supplier"></select>
+                  </div>
+                  <div id="cash-out-target-branch-wrapper" class="field" style="display:none;">
+                    <label data-i18n="targetBranch">الفرع المحوَّل إليه</label>
+                    <select id="cash-out-target-branch">
+                      <option value="" data-i18n="pleaseChooseTargetBranch">من فضلك اختر الفرع المحوَّل إليه</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="amount">Amount</label>
+                    <input type="number" id="cash-amount" step="0.01">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="note">Note</label>
+                    <input id="cash-note">
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" form="form-cash-out" data-i18n="save">Save</button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-cash-out" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">Accounts & Treasury</h3>
+              </div>
+            </div>
+          </section>
+
+          <!-- EXPENSES REPORT -->
+          <section id="page-expenses-report" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📑 <span data-i18n="expensesReport">Expenses Report</span></h2>
+                <p data-i18n="filterCashExpenses">Filter cash expenses between dates.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <!-- Unified Filter Bar -->
+              <div class="report-filter-bar">
+                <div class="report-filter-bar-title" data-i18n="expensesReport">تقرير المصروفات 📊</div>
+                <div class="report-quick-filters">
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="today" data-report="expenses">اليوم</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="last7" data-report="expenses">آخر 7 أيام</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="month" data-report="expenses">هذا الشهر</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="year" data-report="expenses">هذا العام</button>
+                  <button type="button" class="btn btn-outline quick-filter active" data-filter="custom" data-report="expenses">مخصص</button>
+                </div>
+                <div class="report-filter-fields">
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="exp-from">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="exp-to">
+                  </div>
+                </div>
+                <div class="report-filter-actions">
+                  <button class="btn btn-primary" type="submit" form="form-expenses-report">عرض</button>
+                  <button class="btn btn-outline" onclick="printCurrentPage()">طباعة</button>
+                </div>
+              </div>
+
+              <!-- Summary Card -->
+              <div class="report-summary-card" id="expenses-report-summary" style="display:none;">
+                <div class="report-summary-title" data-i18n="summaryReport">التـقـريـر المـلـخـص</div>
+                <div class="report-summary-grid">
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">إجمالي المصروفات</div>
+                    <div class="report-summary-item-value negative" id="expenses-report-total">0.00</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Report Table -->
+              <div class="report-table-container">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="date">التاريخ</th>
+                        <th data-i18n="type">النوع</th>
+                        <th data-i18n="amount">المبلغ</th>
+                        <th data-i18n="supplierExpenseType">المورد / نوع المصروف</th>
+                        <th data-i18n="notes">ملاحظات</th>
+                        <th data-i18n="actions">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-expenses"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <form id="form-expenses-report" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span data-i18n="period">الفترة:</span>
+                      <span id="print-expenses-period"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title" data-i18n="expensesReport">تقرير المصروفات</h3>
+                <div class="section-box">
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th data-i18n="date">التاريخ</th>
+                          <th data-i18n="type">النوع</th>
+                          <th data-i18n="amount">المبلغ</th>
+                          <th data-i18n="supplierExpenseType">المورد / نوع المصروف</th>
+                          <th data-i18n="notes">ملاحظات</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbl-expenses-print"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROFIT ANALYSIS (SIMPLE) -->
+          <section id="page-profit-analysis" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📈 <span data-i18n="profitAnalysis">Profit Analysis</span></h2>
+                <p data-i18n="simpleGrossNet">Simple gross / net profit based on sales, net purchases and expenses.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" id="btn-print-profit" onclick="printProfitReport()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="profit-filter-bar">
+                <button class="profit-filter-btn active" data-period-mode="weekly" data-i18n="weekly">أسبوعي</button>
+                <button class="profit-filter-btn" data-period-mode="monthly" data-i18n="monthly">شهري</button>
+                <button class="profit-filter-btn" data-period-mode="yearly" data-i18n="yearly">سنوي</button>
+                <select id="profit-period-select"></select>
+              </div>
+              <div class="form-card">
+                <div class="section-title" data-i18n="period">Period</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label data-i18n="from">From</label>
+                    <input type="date" id="profit-from">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="to">To</label>
+                    <input type="date" id="profit-to">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" form="form-profit" data-i18n="calculate">Calculate</button>
+                </div>
+              </div>
+              
+              <!-- Profit Analysis Results Table (visible on page) -->
+              <div class="report-table-container" style="margin-top: 1.5rem;">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-profit"></tbody>
+                  </table>
+                </div>
+              </div>
+              
+              <form id="form-profit" style="display:none;"></form>
+              <div class="print-section print-report-page">
+                <div class="print-header">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                      <div>
+                        <div class="print-header-main-title">Pharma Financial Suite</div>
+                        <div class="print-header-subtitle">Dr. Magdy Hamdan Pharmacies</div>
+                      </div>
+                    </div>
+                    <div class="print-header-meta" style="text-align: left;">
+                      <div>الفرع: <strong id="print-branch-name"></strong></div>
+                      <div>تاريخ الطباعة: <strong id="print-date"></strong></div>
+                    </div>
+                  </div>
+                  <div class="print-header-report-title" data-i18n="financialReports">التقارير المالية</div>
+                </div>
+                <table class="report-table">
+                  <thead>
+                    <tr>
+                      <th>البند</th>
+                      <th>القيمة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-profit-print"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- INVENTORY -->
+          <section id="page-inventory" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📦 <span data-i18n="openingClosingStock">Opening / Closing Stock</span></h2>
+                <p data-i18n="inventoryPerBranchMonth">Track opening and closing stock per branch and month.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div class="field">
+                    <label data-i18n="month">Month</label>
+                    <input type="month" id="inv-period-month">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="openingStock">Opening Stock</label>
+                    <input type="number" id="inv-period-start" step="0.01">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="closingStock">Closing Stock</label>
+                    <input type="number" id="inv-period-end" step="0.01">
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" form="form-inventory" data-i18n="save">Save</button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-inventory" style="display:none;"></form>
+              <div class="section-box" style="margin-top: 1rem;">
+                <h3 class="section-title">تقرير المخزن - كل شهر وفرق المخزون</h3>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="branchCol">Branch</th>
+                        <th data-i18n="monthCol">Month</th>
+                        <th data-i18n="openingCol">Opening</th>
+                        <th data-i18n="closingCol">Closing</th>
+                        <th data-i18n="difference">Difference</th>
+                        <th data-i18n="actions">إجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-inventory"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">Open / Close Stock</h3>
+              </div>
+            </div>
+          </section>
+
+          <!-- HOME: DASHBOARD -->
+          <section id="page-home-dashboard" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>🏠 <span data-i18n="homeDashboard">Home Dashboard</span></h2>
+                <p data-i18n="homeDashboardDesc">Monthly overview of transfers, expenses, and beneficiaries.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="section-box">
+                <div class="section-title" data-i18n="selectMonth">Select Month</div>
+                <div class="field">
+                  <input type="month" id="home-dashboard-month" style="max-width:200px;">
+                </div>
+              </div>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">Home Wallet Dashboard</h3>
+              </div>
+              <div class="section-box">
+                <div class="section-title" data-i18n="monthlySummary">Monthly Summary</div>
+                <div id="home-dashboard-summary"></div>
+              </div>
+              <div class="section-box">
+                <div class="section-title" data-i18n="transfersFromBranches">Transfers from Branches</div>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr><th data-i18n="branch">Branch</th><th data-i18n="date">Date</th><th data-i18n="amount">Amount</th></tr>
+                    </thead>
+                    <tbody id="home-dashboard-transfers"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="section-box">
+                <div class="section-title" data-i18n="beneficiariesSummary">Beneficiaries Summary</div>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr><th data-i18n="name">Name</th><th data-i18n="monthlySpent">Monthly Spent</th><th data-i18n="ytdSpent">YTD Spent</th><th data-i18n="monthlyAllowance">Monthly Allowance</th></tr>
+                    </thead>
+                    <tbody id="home-dashboard-beneficiaries"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="section-box">
+                <div class="section-title" data-i18n="trendAnalysis">Trend Analysis (Last 6 Months)</div>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr><th data-i18n="month">Month</th><th data-i18n="transfersIn">Transfers In</th><th data-i18n="expenses">Expenses</th><th data-i18n="netResult">Net Result</th></tr>
+                    </thead>
+                    <tbody id="home-dashboard-trend"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- HOME: BENEFICIARIES -->
+          <section id="page-home-benef" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>🏠 <span data-i18n="beneficiaries">Beneficiaries</span></h2>
+                <p data-i18n="houseWalletBeneficiaries">House wallet beneficiaries and monthly allocations.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div class="field">
+                    <label data-i18n="name">Name</label>
+                    <input id="benef-name">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="monthlyAmount">Monthly Amount</label>
+                    <input type="number" id="benef-amount" step="0.01">
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" form="form-benef" id="btn-benef-save" data-i18n="save">Save</button>
+                    <button class="btn btn-outline" type="button" id="btn-benef-cancel" style="display:none;">Cancel</button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-benef" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">Beneficiaries</h3>
+              </div>
+              <div class="section-box">
+                <div class="section-title" data-i18n="beneficiariesList">Beneficiaries List</div>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr><th data-i18n="name">Name</th><th data-i18n="monthly">Monthly</th><th data-i18n="actions">الإجراءات</th></tr>
+                    </thead>
+                    <tbody id="tbl-benef"></tbody>
+                  </table>
+                </div>
+              </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- HOME: EXPENSES -->
+          <section id="page-home-exp" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>🏠 <span data-i18n="houseExpenses">House Expenses</span></h2>
+                <p data-i18n="houseMonthlyExpenses">House monthly expenses paid from home wallet.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-page-container">
+                <div class="form-page-card">
+                  <div class="field">
+                    <label data-i18n="date">Date</label>
+                    <input type="date" id="home-exp-date">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="beneficiary">Beneficiary</label>
+                    <select id="home-exp-benef"></select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="amount">Amount</label>
+                    <input type="number" id="home-exp-amount" step="0.01">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="note">Note</label>
+                    <input id="home-exp-note">
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit" form="form-home-exp" data-i18n="save">Save</button>
+                  </div>
+                </div>
+              </div>
+              <form id="form-home-exp" style="display:none;"></form>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">تقرير مصروفات البيت</h3>
+                <div class="section-box">
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th data-i18n="date">التاريخ</th>
+                          <th data-i18n="beneficiary">المستفيد</th>
+                          <th data-i18n="amount">المبلغ</th>
+                          <th data-i18n="note">ملاحظة</th>
+                          <th data-i18n="actions">الإجراءات</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbl-home-exp-report"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- HOME: REPORT -->
+          <section id="page-home-report" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>🏠 <span data-i18n="homeReport">Home Expenses Report</span></h2>
+                <p data-i18n="homeReportDesc">Detailed report of home expenses by period and beneficiary.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="report-filter-bar">
+                <div class="report-filter-bar-title" data-i18n="homeExpensesReport">تقرير مصروفات البيت 📊</div>
+                <div class="report-quick-filters">
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="today" data-report="home">اليوم</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="last7" data-report="home">آخر 7 أيام</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="month" data-report="home">هذا الشهر</button>
+                  <button type="button" class="btn btn-outline quick-filter" data-filter="year" data-report="home">هذا العام</button>
+                  <button type="button" class="btn btn-outline quick-filter active" data-filter="custom" data-report="home">مخصص</button>
+                </div>
+                <div class="report-filter-fields">
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="home-report-from">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="home-report-to">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="beneficiary">المستفيد</label>
+                    <select id="home-report-benef">
+                      <option value="">الكل</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="report-filter-actions">
+                  <button class="btn btn-primary" type="submit" form="form-home-report">عرض</button>
+                  <button class="btn btn-outline" onclick="printCurrentPage()">طباعة</button>
+                </div>
+              </div>
+
+              <!-- Summary Card -->
+              <div class="report-summary-card" id="home-report-summary" style="display:none;">
+                <div class="report-summary-title" data-i18n="summaryReport">التـقـريـر المـلـخـص</div>
+                <div class="report-summary-grid">
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">إجمالي المصروفات</div>
+                    <div class="report-summary-item-value" id="home-report-total">0.00</div>
+                  </div>
+                  <div class="report-summary-item">
+                    <div class="report-summary-item-label">عدد السجلات</div>
+                    <div class="report-summary-item-value" id="home-report-count">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Report Table -->
+              <div class="report-table-container">
+                <div class="table-responsive">
+                  <table id="tbl-home-report">
+                    <thead>
+                      <tr>
+                        <th>التاريخ</th>
+                        <th>المستفيد</th>
+                        <th>المبلغ</th>
+                        <th>ملاحظات</th>
+                        <th data-i18n="actions">إجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-home-report-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <form id="form-home-report" style="display:none;"></form>
+            </div>
+            <div class="print-section">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                  <div>
+                    <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                    <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                  </div>
+                </div>
+                <div style="text-align: left;">
+                  <div class="print-meta-row">
+                    <span data-i18n="branch">الفرع:</span>
+                    <span id="print-branch-name"></span>
+                  </div>
+                  <div class="print-meta-row">
+                    <span data-i18n="printDate">تاريخ الطباعة:</span>
+                    <span id="print-date"></span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="print-title">تقرير مصروفات البيت</h3>
+            </div>
+          </section>
+
+          <!-- SEARCH -->
+          <section id="page-search" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>🔎 <span data-i18n="globalSearch">Global Search</span></h2>
+                <p data-i18n="globalSearchDesc">Search across suppliers, sales, purchases, expenses, home, beneficiaries.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="print-section">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                  <div>
+                    <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                    <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                  </div>
+                </div>
+                <div style="text-align: left;">
+                  <div class="print-meta-row">
+                    <span data-i18n="branch">الفرع:</span>
+                    <span id="print-branch-name"></span>
+                  </div>
+                  <div class="print-meta-row">
+                    <span data-i18n="printDate">تاريخ الطباعة:</span>
+                    <span id="print-date"></span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="print-title">Global Search</h3>
+            </div>
+            <div class="section-box">
+              <div id="search-results-container"></div>
+            </div>
+          </section>
+
+          <!-- BACKUP -->
+          <section id="page-backup" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>💾 <span data-i18n="backupRestore">Backup & Restore</span></h2>
+                <p data-i18n="backupRestoreDesc">Export and import all application data.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span data-i18n="printPageLabel">Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="section-box">
+              <div class="section-title" data-i18n="manualBackup">Manual Backup</div>
+              <button class="btn btn-primary" type="button" onclick="downloadBackup()" data-i18n="downloadBackupJson">Download Backup JSON</button>
+              <p style="margin-top:6px;font-size:12px;opacity:.7;" data-i18n="backupFileDesc">
+                A JSON file containing all branches, sales, purchases, suppliers, treasury, home, etc.
+              </p>
+            </div>
+            <div class="section-box">
+              <div class="section-title" data-i18n="restoreFromBackup">Restore From Backup</div>
+              <input type="file" id="backup-file-input" accept="application/json" />
+              <button class="btn btn-outline" type="button" onclick="restoreBackup()" style="margin-top:8px;" data-i18n="restore">Restore</button>
+              <p style="margin-top:6px;font-size:12px;opacity:.7;" data-i18n="restoreWarning">
+                Current data will be replaced. Use carefully.
+              </p>
+            </div>
+            <div class="section-box">
+              <div class="section-title" data-i18n="autoBackupStatus">Auto Backup Status</div>
+              <p id="auto-backup-status" data-i18n="lastAutoBackupNone">Last auto backup: none</p>
+              <button class="btn btn-outline" type="button" onclick="restoreAutoBackup()" style="margin-top:8px;" data-i18n="restoreLastAutoBackup">Restore Last Auto Backup</button>
+            </div>
+            <div class="print-section">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                  <div>
+                    <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                    <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                  </div>
+                </div>
+                <div style="text-align: left;">
+                  <div class="print-meta-row">
+                    <span data-i18n="branch">الفرع:</span>
+                    <span id="print-branch-name"></span>
+                  </div>
+                  <div class="print-meta-row">
+                    <span data-i18n="printDate">تاريخ الطباعة:</span>
+                    <span id="print-date"></span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="print-title">Backup</h3>
+            </div>
+          </section>
+
+          <!-- SYSTEM SETTINGS -->
+          <section id="page-settings" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>⚙️ System Settings Page</h2>
+                <p>Configure system identity, language, logo, theme, and treasury alert threshold.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" onclick="printCurrentPage()">
+                  <span class="icon">🖨</span>
+                  <span>Print</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="form-card">
+                <div class="section-title">System Identity</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Organization Name</label>
+                    <input id="settings-company-name">
+                  </div>
+                  <div class="field">
+                    <label>System Name</label>
+                    <input id="settings-app-name">
+                  </div>
+                </div>
+                <div style="margin-top:10px;">
+                  <strong>Preview:</strong>
+                  <div id="settings-identity-preview" style="margin-top:6px;">—</div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="section-title">اللغة</div>
+                <div class="row">
+                  <label><input type="radio" name="settings-lang" value="ar"> العربية</label>
+                  <label><input type="radio" name="settings-lang" value="en"> English</label>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="section-title">Logo</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Logo URL</label>
+                    <input id="settings-logo-url" placeholder="assets/img/logo.png">
+                  </div>
+                  <div class="field">
+                    <label>Preview</label>
+                    <img id="settings-logo-preview" style="height:64px;width:64px;border-radius:18px;object-fit:cover;" alt="Logo Preview">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="section-title">Theme</div>
+                <div class="row">
+                  <label><input type="radio" name="settings-theme" value="light"> Light</label>
+                  <label><input type="radio" name="settings-theme" value="teal"> Teal</label>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="section-title">حد تنبيه الخزنة</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>حد تنبيه الخزنة</label>
+                    <input type="number" id="settings-treasury-limit" step="0.01" placeholder="200">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="section-title">🔄 المزامنة والنسخ الاحتياطي</div>
+                <div style="margin-bottom: 16px;">
+                  <p style="color: #666; margin-bottom: 12px;">المزامنة تسمح لك بمشاركة البيانات بين جميع أجهزتك (موبايل، لابتوب، إلخ)</p>
+                  
+                  <div id="sync-status" style="display:none; padding: 12px; background: #f5f5f5; border-radius: 6px; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <span>حالة المزامنة: <strong id="sync-status-text">غير مفعّل</strong></span>
+                      <button class="btn btn-sm" type="button" id="btn-sync-now" style="display: none;">مزامنة الآن</button>
+                    </div>
+                    <div id="sync-last-update" style="font-size: 0.85em; color: #888; margin-top: 6px;"></div>
+                  </div>
+                  
+                  <div id="sync-inputs-grid" class="form-grid" style="display:none; margin-bottom: 12px;">
+                    <div class="field">
+                      <label>Supabase URL</label>
+                      <input type="text" id="supabase-url" placeholder="https://...supabase.co">
+                    </div>
+                    <div class="field">
+                      <label>Supabase ANON Key</label>
+                      <input type="text" id="supabase-anon" placeholder="sb_...">
+                    </div>
+                    <div class="field">
+                      <label>Workspace ID</label>
+                      <input type="text" id="workspace-id" placeholder="ws_...">
+                    </div>
+                  </div>
+                  
+                  <div id="sync-buttons-row" style="display:none; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" type="button" id="btn-enable-sync">تفعيل المزامنة</button>
+                    <button class="btn btn-outline" type="button" id="btn-disable-sync" style="display: none;">إيقاف المزامنة</button>
+                    <button class="btn btn-outline" type="button" id="btn-test-sync">اختبار الاتصال</button>
+                  </div>
+                  
+                  <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee;">
+                    <h4 style="margin-bottom: 8px;">النسخ الاحتياطي التلقائي</h4>
+                    <p style="color: #666; font-size: 0.9em; margin-bottom: 8px;">يتم إنشاء نسخة احتياطية تلقائياً بعد كل معاملة</p>
+                    <div id="auto-backup-status" style="font-size: 0.9em; color: #666;"></div>
+                    <div style="margin-top: 8px;">
+                      <button class="btn btn-outline" type="button" id="btn-restore-backup">استعادة آخر نسخة احتياطية</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="button" id="settings-save-btn">Save Settings</button>
+                <button class="btn btn-outline" type="button" id="settings-reset-btn">Restore Default Settings</button>
+                <button class="btn btn-outline" type="button" onclick="showPage('page-backup')">Backup</button>
+              </div>
+              <div class="print-section">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/img/logo.png" alt="Logo" class="print-logo">
+                    <div>
+                      <h1 style="margin: 0; font-size: 20px;">Pharma Financial Suite</h1>
+                      <h2 style="margin: 0; font-size: 16px; font-weight: 500;">Dr. Magdy Hamdan Pharmacies</h2>
+                    </div>
+                  </div>
+                  <div style="text-align: left;">
+                    <div class="print-meta-row">
+                      <span>الفرع:</span>
+                      <span id="print-branch-name"></span>
+                    </div>
+                    <div class="print-meta-row">
+                      <span>تاريخ الطباعة:</span>
+                      <span id="print-date"></span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="print-title">System Settings Page</h3>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+
+      </div>
+
+      <footer class="app-statusbar">
+        <div class="status-left">
+          <!-- Floating pill moved to body -->
+        </div>
+        <div class="status-right">
+          <span id="status-alerts"></span>
+          <button class="alerts-btn" id="btn-alerts" data-i18n-title="alerts" title="Alerts">
+            🔔
+            <span class="alerts-badge" id="alerts-badge"></span>
+          </button>
+          <button class="status-icon-btn" id="status-settings-btn" data-i18n-title="navSettings" title="Settings">⚙</button>
+          <span id="cloud-sync-indicator" class="status-chip" style="display:none; margin-left:8px;">
+            ☁ تم تحديث البيانات
+          </span>
+        </div>
+      </footer>
+      <div id="alerts-panel">
+        <div class="alerts-header">
+          <span data-i18n="alerts">Alerts</span>
+          <button class="alerts-btn" id="btn-alerts-close" style="font-size:14px;">✕</button>
+        </div>
+        <div class="alerts-list" id="alerts-list"></div>
+      </div>
+
+    </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- MINI CALCULATOR WIDGET -->
+  <div id="calcWidget" class="fixed bottom-5 right-5 w-64 bg-white shadow-xl rounded-xl p-4 border border-gray-300 hidden" style="z-index: 1000;">
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="font-bold text-lg">Calculator</h3>
+      <button id="closeCalc" class="text-red-500 font-bold cursor-pointer">✕</button>
+    </div>
+
+    <input id="calcScreen" class="w-full p-2 border rounded mb-3 text-right font-mono text-xl" readonly>
+
+    <div class="grid grid-cols-4 gap-2">
+      <button class="calc-btn">7</button>
+      <button class="calc-btn">8</button>
+      <button class="calc-btn">9</button>
+      <button class="calc-btn font-bold">/</button>
+
+      <button class="calc-btn">4</button>
+      <button class="calc-btn">5</button>
+      <button class="calc-btn">6</button>
+      <button class="calc-btn font-bold">*</button>
+
+      <button class="calc-btn">1</button>
+      <button class="calc-btn">2</button>
+      <button class="calc-btn">3</button>
+      <button class="calc-btn font-bold">-</button>
+
+      <button class="calc-btn">0</button>
+      <button class="calc-btn">.</button>
+      <button id="calcEqual" class="calc-btn bg-blue-600 text-white font-bold">=</button>
+      <button class="calc-btn font-bold">+</button>
+    </div>
+  </div>
+
+  <style>
+    .calc-btn {
+      background-color: #e5e7eb;
+      padding: 0.5rem;
+      border-radius: 0.375rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .calc-btn:hover {
+      background-color: #d1d5db;
+    }
+  </style>
+
+    <!-- Global Cash Pill -->
+  <div id="cash-pill" class="cash-pill" aria-label="النقدية المتاحة">
+    <span class="cash-pill__label">النقدية المتاحة</span>
+    <span class="cash-pill__value" id="global-cash-value">0.00</span>
+    <span class="cash-pill__currency">EGP</span>
+  </div>
+
+  <script>
+    window.__FIXED_BRANCH = 'Samatay';
+  </script>
+  <script>
+    window.__FIXED_BRANCH = "Samatay";
+  </script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/report-builders.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <!-- Print Root - Single container for all print pages -->
+  <div id="print-root" class="print-root" style="display:none;"></div>
+
+  <!-- Luxury Login Particles Animation -->
+  <script>
+    (function() {
+      const canvas = document.getElementById('particles-canvas');
+      if (!canvas) return;
+      
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationId;
+      
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      
+      function createParticle() {
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2 + 1,
+          speedX: (Math.random() - 0.5) * 0.5,
+          speedY: (Math.random() - 0.5) * 0.5,
+          opacity: Math.random() * 0.5 + 0.2,
+          color: [
+            {r: 102, g: 126, b: 234},
+            {r: 118, g: 75, b: 162},
+            {r: 79, g: 172, b: 254},
+            {r: 0, g: 242, b: 254},
+            {r: 240, g: 147, b: 251}
+          ][Math.floor(Math.random() * 5)]
+        };
+      }
+      
+      function initParticles() {
+        particles = [];
+        const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(createParticle());
+        }
+      }
+      
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach((particle, i) => {
+          // Update position
+          particle.x += particle.speedX;
+          particle.y += particle.speedY;
+          
+          // Wrap around edges
+          if (particle.x < 0) particle.x = canvas.width;
+          if (particle.x > canvas.width) particle.x = 0;
+          if (particle.y < 0) particle.y = canvas.height;
+          if (particle.y > canvas.height) particle.y = 0;
+          
+          // Draw particle
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${particle.color.r}, ${particle.color.g}, ${particle.color.b}, ${particle.opacity})`;
+          ctx.fill();
+          
+          // Draw connections
+          particles.slice(i + 1).forEach(otherParticle => {
+            const dx = particle.x - otherParticle.x;
+            const dy = particle.y - otherParticle.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particle.x, particle.y);
+              ctx.lineTo(otherParticle.x, otherParticle.y);
+              ctx.strokeStyle = `rgba(${particle.color.r}, ${particle.color.g}, ${particle.color.b}, ${0.1 * (1 - distance / 120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          });
+        });
+        
+        animationId = requestAnimationFrame(drawParticles);
+      }
+      
+      function startAnimation() {
+        if (document.getElementById('screen-login') && document.getElementById('screen-login').classList.contains('active')) {
+          resizeCanvas();
+          initParticles();
+          drawParticles();
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          if (animationId) {
+            cancelAnimationFrame(animationId);
+          }
+        }
+      }
+      
+      // Initialize
+      resizeCanvas();
+      initParticles();
+      drawParticles();
+      
+      // Handle resize
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      });
+      
+      // Check if login screen is active
+      const observer = new MutationObserver(() => {
+        startAnimation();
+      });
+      
+      const loginScreen = document.getElementById('screen-login');
+      if (loginScreen) {
+        observer.observe(loginScreen, {
+          attributes: true,
+          attributeFilter: ['class']
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
+

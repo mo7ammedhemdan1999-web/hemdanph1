@@ -1,0 +1,177 @@
+html, body { height: 100%; }
+:root{
+  --ink:#1C1214; --muted:#6B5A5E; --border:#E8D8DC; --paper:#ffffff;
+  --accent:#7A1020; --accent-dark:#3a0810; --gold:#C9A84C; --gold-lt:#e8c97a;
+  --success:#2d6a4f; --danger:#991b1b; --warning:#b45309;
+  --radius:14px;
+  --space-1:6px; --space-2:10px; --space-3:14px; --space-4:18px; --space-5:24px; --space-6:32px;
+  --fs-xs:12px; --fs-sm:13px; --fs-md:15px; --fs-lg:18px; --fs-xl:24px;
+  --font-main:'Tajawal',system-ui,-apple-system,sans-serif;
+}
+body{margin:0;background:#eef0f4;color:var(--ink);font-family:var(--font-main)}
+
+.print-page{min-height:100vh;display:flex;flex-direction:column;padding:var(--space-4)}
+.top-actions{display:flex;gap:var(--space-2);justify-content:flex-end;max-width:920px;margin:0 auto var(--space-3)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;background:#fff;color:var(--ink);transition:transform .12s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;border-color:transparent;box-shadow:0 3px 12px rgba(122,16,32,.3)}
+.btn-success{background:var(--success);color:#fff;border-color:transparent;box-shadow:0 3px 12px rgba(45,106,79,.3)}
+
+/* ════════════════════════════════════════════════════════════════
+   بطاقة التقرير — هوية مستند رسمي
+   ════════════════════════════════════════════════════════════════ */
+.report-card{
+  background:var(--paper);max-width:920px;margin:0 auto;border-radius:var(--radius);
+  border:1px solid var(--border);padding:0;overflow:hidden;
+  box-shadow:0 12px 40px rgba(28,18,20,.12);
+  position:relative;
+}
+
+/* شريط علوي ذهبي-نبيتي يمنح هوية المستند الرسمي */
+.report-card::before{
+  content:'';display:block;height:6px;width:100%;
+  background:linear-gradient(90deg, var(--accent) 0%, var(--gold) 50%, var(--accent) 100%);
+}
+
+.report-header{
+  display:flex;align-items:center;gap:16px;
+  padding:var(--space-5) var(--space-5) var(--space-4);
+  background:linear-gradient(135deg, #fdf8f0 0%, #fbeee2 100%);
+  border-bottom:2px solid var(--gold);
+  position:relative;
+}
+.brand-logo{width:56px;height:56px;object-fit:contain;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.1);flex-shrink:0}
+.header-texts{display:flex;flex-direction:column;flex:1}
+.report-title{font-size:var(--fs-xl);font-weight:800;color:var(--accent);letter-spacing:-.2px}
+.system-name{font-size:var(--fs-xs);color:var(--muted);font-weight:600;letter-spacing:.3px;margin-top:2px}
+
+/* رقم/مرجع التقرير + تاريخ الإصدار، يمنح صفة المستند الرسمي */
+.report-issued-at{
+  font-size:11px;color:var(--muted);text-align:left;direction:ltr;
+  display:flex;flex-direction:column;gap:2px;white-space:nowrap;flex-shrink:0;
+}
+.report-issued-at b{color:var(--ink);font-weight:700}
+
+.report-body{padding:var(--space-5)}
+
+.report-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:0;
+  background:#fafafa;border:1px solid var(--border);border-radius:10px;padding:var(--space-3) var(--space-4)}
+.meta-item{font-size:var(--fs-sm);color:var(--muted)}
+.meta-item span{color:var(--ink);font-weight:700;margin-inline-end:6px}
+
+.divider{height:1px;background:var(--border);margin:var(--space-4) 0}
+
+/* ════════════════════════════════════════════════════════════════
+   كروت الـ KPI
+   ════════════════════════════════════════════════════════════════ */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)}
+.kpi-card{border-radius:12px;padding:14px;border:2px solid var(--border);background:#f8fafc;transition:transform .15s}
+.kpi-label{font-size:var(--fs-xs);color:var(--muted);font-weight:700}
+.kpi-value{font-size:21px;font-weight:800;margin-top:6px;direction:ltr;text-align:right}
+.kpi-red{border-color:var(--danger);background:rgba(239,68,68,.06)}
+.kpi-orange{border-color:var(--warning);background:rgba(245,158,11,.06)}
+.kpi-green{border-color:var(--success);background:rgba(34,197,94,.06)}
+.kpi-blue{border-color:var(--accent);background:rgba(122,16,32,.05)}
+
+/* لون الربح المتوقع: ذهبي مميز يلفت النظر فوراً */
+.kpi-gold{
+  border-color:var(--gold);
+  background:linear-gradient(135deg, rgba(201,168,76,.12), rgba(201,168,76,.04));
+}
+.kpi-gold .kpi-label{color:var(--warning)}
+.kpi-gold .kpi-value{color:var(--warning)}
+
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-3)}
+.mini-card{border-radius:10px;padding:10px;background:#f9fafb;border:1px solid var(--border)}
+.mini-label{font-size:var(--fs-xs);color:var(--muted);font-weight:700}
+.mini-value{font-size:18px;font-weight:800;margin-top:4px;direction:ltr;text-align:right}
+
+.section-title-bar{
+  font-size:var(--fs-lg);font-weight:800;color:var(--accent);
+  margin:var(--space-5) 0 var(--space-3);padding-bottom:8px;border-bottom:2px solid var(--gold);
+  display:flex;align-items:center;gap:8px;
+}
+.section-title-bar::before{
+  content:'';display:inline-block;width:4px;height:16px;background:var(--gold);border-radius:2px;flex-shrink:0;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   الجداول
+   ════════════════════════════════════════════════════════════════ */
+.table-section{margin-top:var(--space-4)}
+.table-responsive{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
+table.report-table{width:100%;border-collapse:collapse;font-size:13px}
+table.report-table thead{background:linear-gradient(135deg,var(--accent),var(--accent-dark))}
+table.report-table th{color:#fff;font-weight:700;padding:11px 10px;border:none;text-align:right;letter-spacing:.2px}
+table.report-table td{border:1px solid #e9e3df;padding:10px;text-align:right;vertical-align:top}
+table.report-table tr:nth-child(even) td{background:#fafafa}
+table.report-table tr.total-row td{font-weight:800;background:#f1ece4;border-top:2px solid var(--gold);color:var(--accent)}
+table.report-table tr.expected-row td{font-weight:700;background:rgba(201,168,76,.1);color:var(--warning)}
+table.report-table thead{display:table-header-group}
+table.report-table tr{page-break-inside:avoid}
+.num{direction:ltr;text-align:left}
+.amount-negative{color:#b91c1c;font-weight:800}
+.remaining-red{color:#b91c1c;font-weight:800}
+
+/* ════════════════════════════════════════════════════════════════
+   تذييل المستند — هوية رسمية: اسم النظام، تاريخ الطباعة، ترقيم
+   ════════════════════════════════════════════════════════════════ */
+.report-footer{
+  margin-top:var(--space-6);
+  padding-top:var(--space-3);
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+.report-footer .footer-left{display:flex;flex-direction:column;gap:2px}
+.report-footer .footer-right{text-align:left;direction:ltr}
+.report-footer b{color:var(--ink)}
+
+/* خاتمة توقيع/اعتماد — تمنح صفة مستند رسمي قابل للتقديم */
+.report-signoff{
+  margin-top:var(--space-5);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:var(--space-5);
+}
+.signoff-box{
+  border-top:1.5px dashed var(--border);
+  padding-top:8px;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+
+[dir="rtl"] .report-meta{direction:rtl}
+[dir="rtl"] table.report-table th,[dir="rtl"] table.report-table td{text-align:right}
+
+@media (max-width:640px){
+  .report-meta{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr}
+  .report-header{flex-wrap:wrap}
+  .report-issued-at{text-align:right;direction:rtl}
+  .report-signoff{grid-template-columns:1fr}
+}
+
+/* ════════════════════════════════════════════════════════════════
+   وضع الطباعة الفعلي — A4 رسمي مع ترقيم صفحات وتكرار الهيدر
+   ════════════════════════════════════════════════════════════════ */
+@media print{
+  @page{
+    size:A4 portrait;
+    margin:14mm 15mm 16mm;
+  }
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top-actions{display:none!important}
+  .report-card{box-shadow:none;border-radius:0;border:none;max-width:100%}
+  .report-card::before{height:4px}
+  .report-header{break-inside:avoid;page-break-inside:avoid}
+  .kpi-card,.mini-card{box-shadow:none}
+  table.report-table thead{display:table-header-group} /* تكرار رأس الجدول في كل صفحة */
+  .report-footer{break-inside:avoid;page-break-inside:avoid}
+  .report-signoff{break-inside:avoid;page-break-inside:avoid}
+}

@@ -1,0 +1,323 @@
+/* ================================================================
+   CLARITY FIX — الحل النهائي لوضوح النص والتناسق البصري
+   يُحمَّل آخر كل ملفات CSS — يضمن عدم وجود نص غامق على خلفية غامقة
+   أو نص فاتح على خلفية فاتحة، ويفرض تناسق الألوان في كل مكان.
+   ================================================================ */
+
+:root {
+  --cf-primary:    #7A1020;
+  --cf-primary-dk: #3a0810;
+  --cf-gold:       #C9A84C;
+  --cf-gold-lt:    #e8c97a;
+  --cf-ivory:      #FBF8F2;
+  --cf-champagne:  #F5EDD6;
+  --cf-surface:    #ffffff;
+  --cf-ink:        #1e1e1e;
+  --cf-muted:      #6b7280;
+  --cf-border:     #e5ddd4;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   1) قاعدة عامة: أي عنصر بخلفية غامقة (نبيتي/أسود) → نصه أبيض دايماً
+   ════════════════════════════════════════════════════════════════ */
+.page-header,
+.page-header *,
+.dqe-card-header.dqe-card--brand,
+[style*="background: linear-gradient(135deg, var(--ep-primary"],
+[style*="background:linear-gradient(135deg,var(--ep-primary"] {
+  color: #ffffff !important;
+}
+
+/* أي خلفية نبيتي غامقة → النص أبيض، بدون استثناء */
+.page-header h2,
+.page-header p,
+.page-header span,
+.dqe-treasury-header,
+thead tr,
+thead th,
+.btn-primary,
+.btn.btn-primary,
+#addSaleBtn, #addPurchBtn, #addPurchRetBtn, #addCashMoveBtn,
+#saveQuickEntryBtn, #saveSupplierBtn, #saveInventoryBtn,
+.app-header,
+.app-header *,
+.app-statusbar,
+.app-statusbar *,
+.app-sidebar .sidebar-brand,
+.splash-screen,
+.splash-screen * {
+  color: #ffffff !important;
+}
+
+/* استثناء: الأيقونات والشيلدز الذهبية تفضل بلونها */
+.page-header .btn-print-page,
+.app-header .header-icon-btn,
+thead th.gold-accent {
+  color: var(--cf-gold-lt) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   2) Labels في كل صفحات الإدخال: لون غامق واضح على خلفية فاتحة دايماً
+   ════════════════════════════════════════════════════════════════ */
+.field label,
+.form-page-card label,
+.dqe-card label,
+#page-sales-entry label,
+#page-purch-invoice label,
+#page-purch-return label,
+#page-cash-out label,
+#page-daily-quick-entry label,
+#page-sup-manage label,
+#page-inventory label {
+  color: #4a4a4a !important;
+  background: transparent !important;
+}
+
+/* عناوين الكروت (h3 / card-title) داخل صفحات الإدخال: نبيتي على خلفية فاتحة فقط */
+.form-page-card > h3,
+.form-page-card > .card-title {
+  background: linear-gradient(135deg, #f8f3ee, var(--cf-champagne)) !important;
+  color: var(--cf-primary) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   3) Inputs / selects / textareas: خلفية فاتحة ثابتة + نص غامق ثابت
+   هذا يضمن عدم تأثرهم بأي dark-mode أو متغير ثيم متعارض
+   ════════════════════════════════════════════════════════════════ */
+#page-sales-entry input,
+#page-sales-entry select,
+#page-sales-entry textarea,
+#page-purch-invoice input,
+#page-purch-invoice select,
+#page-purch-invoice textarea,
+#page-purch-return input,
+#page-purch-return select,
+#page-purch-return textarea,
+#page-cash-out input,
+#page-cash-out select,
+#page-cash-out textarea,
+#page-daily-quick-entry input,
+#page-daily-quick-entry select,
+#page-daily-quick-entry textarea,
+#page-sup-manage input,
+#page-sup-manage select,
+#page-sup-manage textarea,
+#page-inventory input,
+#page-inventory select,
+#page-inventory textarea {
+  background: #fafaf8 !important;
+  color: var(--cf-ink) !important;
+  border: 1.5px solid #ddd5c8 !important;
+}
+
+#page-sales-entry input:focus,
+#page-sales-entry select:focus,
+#page-sales-entry textarea:focus,
+#page-purch-invoice input:focus,
+#page-purch-invoice select:focus,
+#page-purch-invoice textarea:focus,
+#page-purch-return input:focus,
+#page-purch-return select:focus,
+#page-purch-return textarea:focus,
+#page-cash-out input:focus,
+#page-cash-out select:focus,
+#page-cash-out textarea:focus,
+#page-daily-quick-entry input:focus,
+#page-daily-quick-entry select:focus,
+#page-daily-quick-entry textarea:focus,
+#page-sup-manage input:focus,
+#page-sup-manage select:focus,
+#page-sup-manage textarea:focus,
+#page-inventory input:focus,
+#page-inventory select:focus,
+#page-inventory textarea:focus {
+  background: #ffffff !important;
+  color: var(--cf-ink) !important;
+  border-color: var(--cf-gold) !important;
+}
+
+/* placeholder دائماً رمادي واضح، غير مختلط بالخلفية */
+#page-sales-entry input::placeholder,
+#page-purch-invoice input::placeholder,
+#page-purch-return input::placeholder,
+#page-cash-out input::placeholder,
+#page-daily-quick-entry input::placeholder,
+#page-sup-manage input::placeholder,
+#page-inventory input::placeholder {
+  color: #9a9a9a !important;
+}
+
+/* أرقام داخل الـ inputs: نبيتي غامق على خلفية فاتحة — تباين قوي ومقروء */
+#page-sales-entry input[type="number"],
+#page-purch-invoice input[type="number"],
+#page-purch-return input[type="number"],
+#page-cash-out input[type="number"],
+#page-daily-quick-entry input[type="number"],
+#page-sup-manage input[type="number"],
+#page-inventory input[type="number"],
+.dqe-num {
+  color: var(--cf-primary) !important;
+  background: #fafaf8 !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   4) الجداول: تباين مضمون بين كل صف وخلفيته
+   ════════════════════════════════════════════════════════════════ */
+table tbody td {
+  color: var(--cf-ink) !important;
+  background: var(--cf-surface) !important;
+}
+table tbody tr:hover td {
+  background: rgba(122,16,32,.05) !important;
+  color: var(--cf-ink) !important;
+}
+table tfoot td {
+  color: var(--cf-primary) !important;
+  background: var(--cf-champagne) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   5) Cards وأقسام التطبيق العامة: خلفية بيضاء + نص غامق دائماً
+   ════════════════════════════════════════════════════════════════ */
+.section-box,
+.kpi-card,
+.dashboard-panel,
+.form-page-card,
+.dqe-card,
+.dqe-treasury-card {
+  background: var(--cf-surface) !important;
+}
+.section-box,
+.kpi-card .kpi-value,
+.dashboard-panel,
+.dqe-card-body {
+  color: var(--cf-ink) !important;
+}
+.kpi-card .kpi-label {
+  color: var(--cf-muted) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   6) منع التراكم البصري: كل صفحة إدخال تبدأ بمسافة موحدة وواضحة
+   لا عناصر متلاصقة، لا حشو صفري بالخطأ
+   ════════════════════════════════════════════════════════════════ */
+#page-sales-entry .page-inner,
+#page-purch-invoice .page-inner,
+#page-purch-return .page-inner,
+#page-cash-out .page-inner,
+#page-daily-quick-entry .page-inner,
+#page-sup-manage .page-inner,
+#page-inventory .page-inner {
+  padding: 28px 32px 56px !important;
+}
+
+.form-page-card,
+.dqe-card,
+.section-box {
+  margin-bottom: 20px !important;
+}
+.form-page-card:last-child,
+.dqe-card:last-child,
+.section-box:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* تباعد موحد بين الحقول — لا تلاصق أبداً */
+.field {
+  margin-bottom: 18px !important;
+}
+.field:last-child {
+  margin-bottom: 0 !important;
+}
+.field label {
+  display: block !important;
+  margin-bottom: 6px !important;
+}
+
+/* محاذاة موحدة لكل الكروت داخل صفحة واحدة (لا اختلاف في العرض) */
+.form-page-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+  width: 100% !important;
+}
+.form-page-card,
+.dqe-card {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   7) الأزرار: تأكيد التباين دائماً (نص أبيض على خلفية نبيتي)
+   ════════════════════════════════════════════════════════════════ */
+.btn-primary,
+.btn.btn-primary,
+#addSaleBtn, #addPurchBtn, #addPurchRetBtn, #addCashMoveBtn,
+#saveQuickEntryBtn, #saveSupplierBtn, #saveInventoryBtn,
+#treasury-opening-save-btn,
+#btn-add-daily-sale, #btn-add-daily-purchase, #btn-add-daily-expense {
+  background: linear-gradient(135deg, var(--cf-primary), var(--cf-primary-dk)) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.dqe-btn--pending {
+  background: linear-gradient(135deg, #d97706, #b45309) !important;
+  color: #ffffff !important;
+}
+
+.btn-outline {
+  background: transparent !important;
+  color: var(--cf-ink) !important;
+  border: 1.5px solid #d9cfc2 !important;
+}
+.btn-outline:hover {
+  color: var(--cf-primary) !important;
+  border-color: var(--cf-primary) !important;
+  background: rgba(122,16,32,.05) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   8) إصلاح أي تعارض ثيم غامق محتمل: صفحات الإدخال محايدة دائماً
+   بصرف النظر عن theme-dark أو أي data-theme على body/html
+   ════════════════════════════════════════════════════════════════ */
+body.theme-dark #page-sales-entry,
+body.theme-dark #page-purch-invoice,
+body.theme-dark #page-purch-return,
+body.theme-dark #page-cash-out,
+body.theme-dark #page-daily-quick-entry,
+body.theme-dark #page-sup-manage,
+body.theme-dark #page-inventory,
+html[data-theme="dark"] #page-sales-entry,
+html[data-theme="dark"] #page-purch-invoice,
+html[data-theme="dark"] #page-purch-return,
+html[data-theme="dark"] #page-cash-out,
+html[data-theme="dark"] #page-daily-quick-entry,
+html[data-theme="dark"] #page-sup-manage,
+html[data-theme="dark"] #page-inventory {
+  background: var(--cf-ivory) !important;
+}
+
+body.theme-dark #page-sales-entry label,
+body.theme-dark #page-purch-invoice label,
+body.theme-dark #page-purch-return label,
+body.theme-dark #page-cash-out label,
+body.theme-dark #page-daily-quick-entry label,
+body.theme-dark #page-sup-manage label,
+body.theme-dark #page-inventory label,
+html[data-theme="dark"] #page-sales-entry label,
+html[data-theme="dark"] #page-purch-invoice label,
+html[data-theme="dark"] #page-purch-return label,
+html[data-theme="dark"] #page-cash-out label,
+html[data-theme="dark"] #page-daily-quick-entry label,
+html[data-theme="dark"] #page-sup-manage label,
+html[data-theme="dark"] #page-inventory label {
+  color: #4a4a4a !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   9) أي نص فارغ بصرياً (نص بدون لون محدد فوق خلفية ملونة) → احتياط أخير
+   ════════════════════════════════════════════════════════════════ */
+h1, h2, h3, h4, h5, h6, p, span, div, td, th, label, button, a {
+  -webkit-text-fill-color: unset;
+}

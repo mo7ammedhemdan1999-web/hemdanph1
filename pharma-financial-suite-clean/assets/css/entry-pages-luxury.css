@@ -1,0 +1,609 @@
+/* ================================================================
+   ENTRY PAGES LUXURY — v2
+   صفحات إدخال البيانات كصفحات كاملة بتصميم لاكشري
+   ================================================================ */
+
+:root {
+  --ep-primary:   #7A1020;
+  --ep-dark:      #3a0810;
+  --ep-gold:      #C9A84C;
+  --ep-gold-lt:   #e8c97a;
+  --ep-ivory:     #FBF8F2;
+  --ep-champagne: #F5EDD6;
+  --ep-surface:   #ffffff;
+  --ep-slate:     #1e1e1e;
+  --ep-muted:     #6b7280;
+  --ep-border:    #e5ddd4;
+  --ep-r:         12px;
+  --ep-r-sm:      8px;
+  --ep-font:      'Tajawal', system-ui, sans-serif;
+}
+
+/* ── إخفاء الـ modal تماماً ── */
+.operation-modal-root,
+#operation-modal-root { display: none !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   SHARED: كل صفحات الإدخال
+   ════════════════════════════════════════════════════════════════ */
+#page-sales-entry,
+#page-purch-invoice,
+#page-purch-return,
+#page-cash-out,
+#page-daily-quick-entry,
+#page-sup-manage,
+#page-inventory {
+  background: var(--ep-ivory);
+  font-family: var(--ep-font);
+  min-height: 100%;
+  padding: 0;
+  animation: ep-fadein .25s ease both;
+}
+
+@keyframes ep-fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-sales-entry, #page-purch-invoice, #page-purch-return,
+  #page-cash-out, #page-daily-quick-entry, #page-sup-manage, #page-inventory {
+    animation: none;
+  }
+}
+
+/* ── Page Header ── */
+#page-sales-entry .page-header,
+#page-purch-invoice .page-header,
+#page-purch-return .page-header,
+#page-cash-out .page-header,
+#page-daily-quick-entry .page-header,
+#page-sup-manage .page-header,
+#page-inventory .page-header {
+  background: linear-gradient(135deg, var(--ep-primary) 0%, var(--ep-dark) 100%);
+  padding: 24px 32px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 3px solid var(--ep-gold);
+  box-shadow: 0 4px 20px rgba(122,16,32,.22);
+  position: relative;
+  overflow: hidden;
+}
+#page-sales-entry .page-header::after,
+#page-purch-invoice .page-header::after,
+#page-purch-return .page-header::after,
+#page-cash-out .page-header::after,
+#page-daily-quick-entry .page-header::after,
+#page-sup-manage .page-header::after,
+#page-inventory .page-header::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0; top: 0; bottom: 0;
+  width: 220px;
+  background: radial-gradient(ellipse at right, rgba(201,168,76,.13) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#page-sales-entry .page-header-main h2,
+#page-purch-invoice .page-header-main h2,
+#page-purch-return .page-header-main h2,
+#page-cash-out .page-header-main h2,
+#page-daily-quick-entry .page-header-main h2,
+#page-sup-manage .page-header-main h2,
+#page-inventory .page-header-main h2 {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+#page-sales-entry .page-header-main p,
+#page-purch-invoice .page-header-main p,
+#page-purch-return .page-header-main p,
+#page-cash-out .page-header-main p,
+#page-daily-quick-entry .page-header-main p,
+#page-sup-manage .page-header-main p,
+#page-inventory .page-header-main p {
+  color: rgba(255,255,255,.58);
+  font-size: 12.5px;
+  margin: 0;
+}
+
+/* ── Print button in header ── */
+#page-sales-entry .btn-print-page,
+#page-purch-invoice .btn-print-page,
+#page-purch-return .btn-print-page,
+#page-cash-out .btn-print-page,
+#page-daily-quick-entry .btn-print-page,
+#page-sup-manage .btn-print-page,
+#page-inventory .btn-print-page {
+  background: transparent;
+  border: 1.5px solid rgba(201,168,76,.5);
+  color: var(--ep-gold-lt);
+  border-radius: var(--ep-r-sm);
+  padding: 8px 16px;
+  font-family: var(--ep-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .18s;
+  position: relative; z-index: 1;
+}
+#page-sales-entry .btn-print-page:hover,
+#page-purch-invoice .btn-print-page:hover,
+#page-purch-return .btn-print-page:hover,
+#page-cash-out .btn-print-page:hover,
+#page-daily-quick-entry .btn-print-page:hover,
+#page-sup-manage .btn-print-page:hover,
+#page-inventory .btn-print-page:hover {
+  background: rgba(201,168,76,.18);
+  border-color: var(--ep-gold);
+  color: #fff;
+}
+
+/* ── page-inner wrapper ── */
+#page-sales-entry .page-inner,
+#page-purch-invoice .page-inner,
+#page-purch-return .page-inner,
+#page-cash-out .page-inner,
+#page-daily-quick-entry .page-inner,
+#page-sup-manage .page-inner,
+#page-inventory .page-inner {
+  padding: 28px 32px 56px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FORM CARD
+   ════════════════════════════════════════════════════════════════ */
+.form-page-container { display: flex; flex-direction: column; gap: 20px; }
+
+.form-page-card {
+  background: var(--ep-surface);
+  border-radius: var(--ep-r);
+  border: 1px solid var(--ep-border);
+  box-shadow: 0 4px 24px rgba(0,0,0,.07);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* عنوان داخل الكارت */
+.form-page-card > h3,
+.form-page-card > .card-title {
+  background: linear-gradient(135deg, #f8f3ee, var(--ep-champagne));
+  border-bottom: 1px solid var(--ep-border);
+  padding: 16px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ep-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-page-card > h3::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--ep-gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* المحتوى داخل الكارت */
+.form-page-card > .field,
+.form-page-card > .form-actions,
+.form-page-card > p,
+.form-page-card > div:not(.card-title):not(.form-actions) {
+  padding-inline: 24px;
+}
+.form-page-card > .field:first-of-type,
+.form-page-card > p:first-of-type { padding-top: 22px; }
+.form-page-card > .form-actions { padding-bottom: 22px; padding-top: 4px; }
+
+/* حين لا يوجد h3 — padding مباشر */
+.form-page-card:not(:has(> h3)) {
+  padding: 24px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FIELDS & LABELS
+   ════════════════════════════════════════════════════════════════ */
+.form-page-card .field,
+#page-sales-entry .field,
+#page-purch-invoice .field,
+#page-purch-return .field,
+#page-cash-out .field,
+#page-daily-quick-entry .field,
+#page-sup-manage .field,
+#page-inventory .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-page-card label,
+#page-sales-entry .page-inner label,
+#page-purch-invoice .page-inner label,
+#page-purch-return .page-inner label,
+#page-cash-out .page-inner label,
+#page-daily-quick-entry .page-inner label,
+#page-sup-manage .page-inner label,
+#page-inventory .page-inner label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: #5a5a5a !important;
+  display: block;
+  margin-bottom: 0;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   INPUTS
+   ════════════════════════════════════════════════════════════════ */
+#page-sales-entry input,
+#page-sales-entry select,
+#page-sales-entry textarea,
+#page-purch-invoice input,
+#page-purch-invoice select,
+#page-purch-invoice textarea,
+#page-purch-return input,
+#page-purch-return select,
+#page-purch-return textarea,
+#page-cash-out input,
+#page-cash-out select,
+#page-cash-out textarea,
+#page-daily-quick-entry input,
+#page-daily-quick-entry select,
+#page-daily-quick-entry textarea,
+#page-sup-manage input,
+#page-sup-manage select,
+#page-sup-manage textarea,
+#page-inventory input,
+#page-inventory select,
+#page-inventory textarea {
+  height: 48px;
+  background: #fafaf8;
+  border: 1.5px solid #ddd5c8;
+  border-radius: var(--ep-r-sm);
+  padding: 0 14px;
+  font-family: var(--ep-font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ep-slate);
+  outline: none;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#page-sales-entry textarea,
+#page-purch-invoice textarea,
+#page-purch-return textarea,
+#page-cash-out textarea,
+#page-daily-quick-entry textarea,
+#page-sup-manage textarea,
+#page-inventory textarea {
+  height: auto;
+  min-height: 90px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+/* Focus — gold glow */
+#page-sales-entry input:focus,
+#page-sales-entry select:focus,
+#page-sales-entry textarea:focus,
+#page-purch-invoice input:focus,
+#page-purch-invoice select:focus,
+#page-purch-invoice textarea:focus,
+#page-purch-return input:focus,
+#page-purch-return select:focus,
+#page-purch-return textarea:focus,
+#page-cash-out input:focus,
+#page-cash-out select:focus,
+#page-cash-out textarea:focus,
+#page-daily-quick-entry input:focus,
+#page-daily-quick-entry select:focus,
+#page-daily-quick-entry textarea:focus,
+#page-sup-manage input:focus,
+#page-sup-manage select:focus,
+#page-sup-manage textarea:focus,
+#page-inventory input:focus,
+#page-inventory select:focus,
+#page-inventory textarea:focus {
+  border-color: var(--ep-gold) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(201,168,76,.18) !important;
+}
+
+/* Number inputs — أكبر */
+#page-sales-entry input[type="number"],
+#page-purch-invoice input[type="number"],
+#page-purch-return input[type="number"],
+#page-cash-out input[type="number"],
+#page-daily-quick-entry input[type="number"],
+#page-sup-manage input[type="number"],
+#page-inventory input[type="number"] {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: var(--ep-primary) !important;
+  letter-spacing: -0.01em;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BUTTONS
+   ════════════════════════════════════════════════════════════════ */
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  margin-top: 4px;
+  border-top: 1px solid var(--ep-border);
+}
+
+/* Primary button */
+#page-sales-entry .btn.btn-primary,
+#page-purch-invoice .btn.btn-primary,
+#page-purch-return .btn.btn-primary,
+#page-cash-out .btn.btn-primary,
+#page-daily-quick-entry .btn.btn-primary,
+#page-sup-manage .btn.btn-primary,
+#page-inventory .btn.btn-primary,
+#addSaleBtn,
+#addPurchBtn,
+#addPurchRetBtn,
+#addCashMoveBtn,
+#saveQuickEntryBtn,
+#saveSupplierBtn,
+#saveInventoryBtn,
+#treasury-opening-save-btn,
+#btn-add-daily-sale,
+#btn-add-daily-purchase,
+#btn-add-daily-expense {
+  background: linear-gradient(135deg, var(--ep-primary) 0%, var(--ep-dark) 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: var(--ep-r-sm) !important;
+  height: 48px !important;
+  padding: 0 32px !important;
+  font-family: var(--ep-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: 0 4px 16px rgba(122,16,32,.35) !important;
+  transition: transform .12s, box-shadow .18s, filter .18s !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  position: relative;
+  overflow: hidden;
+}
+#page-sales-entry .btn.btn-primary:hover,
+#page-purch-invoice .btn.btn-primary:hover,
+#page-purch-return .btn.btn-primary:hover,
+#page-cash-out .btn.btn-primary:hover,
+#page-daily-quick-entry .btn.btn-primary:hover,
+#page-sup-manage .btn.btn-primary:hover,
+#page-inventory .btn.btn-primary:hover,
+#addSaleBtn:hover, #addPurchBtn:hover, #addPurchRetBtn:hover,
+#addCashMoveBtn:hover, #saveQuickEntryBtn:hover,
+#saveSupplierBtn:hover, #saveInventoryBtn:hover,
+#treasury-opening-save-btn:hover,
+#btn-add-daily-sale:hover, #btn-add-daily-purchase:hover, #btn-add-daily-expense:hover {
+  filter: brightness(1.1) !important;
+  box-shadow: 0 6px 22px rgba(122,16,32,.45) !important;
+  transform: translateY(-1px) !important;
+}
+#page-sales-entry .btn.btn-primary:active,
+#page-purch-invoice .btn.btn-primary:active,
+#page-purch-return .btn.btn-primary:active,
+#page-cash-out .btn.btn-primary:active,
+#page-daily-quick-entry .btn.btn-primary:active,
+#page-sup-manage .btn.btn-primary:active,
+#page-inventory .btn.btn-primary:active,
+#addSaleBtn:active, #addPurchBtn:active,
+#addPurchRetBtn:active, #addCashMoveBtn:active {
+  transform: scale(.97) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   TABLES داخل صفحات الإدخال
+   ════════════════════════════════════════════════════════════════ */
+#page-sales-entry table,
+#page-purch-invoice table,
+#page-purch-return table,
+#page-cash-out table,
+#page-daily-quick-entry table,
+#page-sup-manage table,
+#page-inventory table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ep-font);
+  font-size: 13.5px;
+  background: var(--ep-surface);
+}
+
+#page-sales-entry thead tr,
+#page-purch-invoice thead tr,
+#page-purch-return thead tr,
+#page-cash-out thead tr,
+#page-daily-quick-entry thead tr,
+#page-sup-manage thead tr,
+#page-inventory thead tr {
+  background: linear-gradient(135deg, var(--ep-primary), var(--ep-dark)) !important;
+}
+
+#page-sales-entry thead th,
+#page-purch-invoice thead th,
+#page-purch-return thead th,
+#page-cash-out thead th,
+#page-daily-quick-entry thead th,
+#page-sup-manage thead th,
+#page-inventory thead th {
+  padding: 13px 14px;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: none !important;
+}
+
+#page-sales-entry tbody tr,
+#page-purch-invoice tbody tr,
+#page-purch-return tbody tr,
+#page-cash-out tbody tr,
+#page-daily-quick-entry tbody tr,
+#page-sup-manage tbody tr,
+#page-inventory tbody tr {
+  border-bottom: 1px solid var(--ep-border);
+  transition: background .12s;
+}
+#page-sales-entry tbody tr:hover,
+#page-purch-invoice tbody tr:hover,
+#page-purch-return tbody tr:hover,
+#page-cash-out tbody tr:hover,
+#page-daily-quick-entry tbody tr:hover,
+#page-sup-manage tbody tr:hover,
+#page-inventory tbody tr:hover {
+  background: rgba(122,16,32,.04);
+}
+
+#page-sales-entry tbody td,
+#page-purch-invoice tbody td,
+#page-purch-return tbody td,
+#page-cash-out tbody td,
+#page-daily-quick-entry tbody td,
+#page-sup-manage tbody td,
+#page-inventory tbody td {
+  padding: 12px 14px;
+  color: var(--ep-slate);
+  vertical-align: middle;
+  border: none !important;
+}
+
+#page-sales-entry tfoot tr,
+#page-purch-invoice tfoot tr,
+#page-purch-return tfoot tr,
+#page-cash-out tfoot tr,
+#page-daily-quick-entry tfoot tr,
+#page-sup-manage tfoot tr,
+#page-inventory tfoot tr {
+  background: var(--ep-champagne) !important;
+  border-top: 2px solid var(--ep-gold);
+}
+
+#page-sales-entry tfoot td,
+#page-purch-invoice tfoot td,
+#page-purch-return tfoot td,
+#page-cash-out tfoot td,
+#page-daily-quick-entry tfoot td,
+#page-sup-manage tfoot td,
+#page-inventory tfoot td {
+  padding: 13px 14px;
+  font-weight: 700;
+  color: var(--ep-primary) !important;
+}
+
+/* Table container */
+#page-sales-entry .table-responsive,
+#page-purch-invoice .table-responsive,
+#page-purch-return .table-responsive,
+#page-cash-out .table-responsive,
+#page-daily-quick-entry .table-responsive,
+#page-sup-manage .table-responsive,
+#page-inventory .table-responsive {
+  border-radius: var(--ep-r-sm);
+  overflow: hidden;
+  border: 1px solid var(--ep-border);
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  margin-top: 24px;
+}
+
+/* inline table style overrides */
+#page-daily-quick-entry .table {
+  border-collapse: collapse !important;
+}
+#page-daily-quick-entry .table thead tr {
+  background: linear-gradient(135deg, var(--ep-primary), var(--ep-dark)) !important;
+}
+#page-daily-quick-entry .table thead th {
+  color: #fff !important;
+  padding: 14px 16px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  border: none !important;
+  text-align: start !important;
+}
+#page-daily-quick-entry .table tbody td {
+  border: none !important;
+  border-bottom: 1px solid var(--ep-border) !important;
+  padding: 14px 16px !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+#page-daily-quick-entry .table tbody tr:nth-child(even) td {
+  background: rgba(245,237,214,.3) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SECTION-BOX داخل صفحات الإدخال
+   ════════════════════════════════════════════════════════════════ */
+#page-sales-entry .section-box,
+#page-purch-invoice .section-box,
+#page-purch-return .section-box,
+#page-cash-out .section-box,
+#page-daily-quick-entry .section-box,
+#page-sup-manage .section-box,
+#page-inventory .section-box {
+  background: var(--ep-surface);
+  border-radius: var(--ep-r);
+  border: 1px solid var(--ep-border);
+  box-shadow: 0 3px 16px rgba(0,0,0,.06);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  #page-sales-entry .page-header,
+  #page-purch-invoice .page-header,
+  #page-purch-return .page-header,
+  #page-cash-out .page-header,
+  #page-daily-quick-entry .page-header,
+  #page-sup-manage .page-header,
+  #page-inventory .page-header {
+    padding: 18px 16px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #page-sales-entry .page-inner,
+  #page-purch-invoice .page-inner,
+  #page-purch-return .page-inner,
+  #page-cash-out .page-inner,
+  #page-daily-quick-entry .page-inner,
+  #page-sup-manage .page-inner,
+  #page-inventory .page-inner {
+    padding: 16px 14px 48px;
+  }
+  .form-page-card { padding: 0 !important; }
+  .form-page-card:not(:has(> h3)) { padding: 18px !important; }
+}

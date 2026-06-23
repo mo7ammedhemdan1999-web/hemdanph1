@@ -1,0 +1,1307 @@
+/* ============ MOBILE-FIRST CLEAN RESET ============ */
+
+:root {
+  --mobile-primary: #7A1020;
+  --mobile-primary-dark: #5C0818;
+  --mobile-success: #2d6a4f;
+  --mobile-danger: #991b1b;
+  --mobile-bg: #ffffff;
+  --mobile-surface: #FBF7F7;
+  --mobile-text: #212529;
+  --mobile-text-muted: #6c757d;
+  --mobile-border: #dee2e6;
+  --mobile-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  --mobile-radius: 12px;
+  --mobile-spacing: 16px;
+  --mobile-header-height: 60px;
+  --mobile-bottom-nav-height: 70px;
+  --mobile-safe-area-top: env(safe-area-inset-top, 0);
+  --mobile-safe-area-bottom: env(safe-area-inset-bottom, 0);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--mobile-text);
+  background: var(--mobile-bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation; /* disable double-tap zoom on mobile */
+}
+
+body.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ============ REMOVE ALL DARK BACKGROUNDS ============ */
+body::before,
+body::after,
+html::before,
+html::after {
+  display: none !important;
+}
+
+/* ============ SCREENS ============ */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: var(--mobile-bg);
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* شاشتا تسجيل الدخول واختيار الفرع: سماح كامل بالسكرول
+   لضمان الوصول لزر "تسجيل الدخول" حتى لو فتحت لوحة المفاتيح
+   أو كانت الشاشة صغيرة وزاد المحتوى عن المساحة المتاحة */
+#screen-login.screen,
+#screen-branch-select.screen {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+
+/* ============ SPLASH SCREEN ============ */
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mobile-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.5s ease-out;
+}
+
+.splash-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-content {
+  text-align: center;
+  color: var(--mobile-text);
+  padding: var(--mobile-spacing);
+}
+
+.splash-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  border-radius: 24px;
+}
+
+.splash-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.splash-subtitle {
+  font-size: 14px;
+  color: var(--mobile-text-muted);
+  margin-bottom: 32px;
+}
+
+.splash-loader {
+  width: 200px;
+  margin: 0 auto;
+}
+
+.splash-progress-bar {
+  height: 4px;
+  background: var(--mobile-surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.splash-progress-fill {
+  height: 100%;
+  background: var(--mobile-primary);
+  width: 0%;
+  animation: splashProgress 2.5s ease-out forwards;
+}
+
+@keyframes splashProgress {
+  to { width: 100%; }
+}
+
+/* ============ LOGIN SCREEN ============ */
+.mobile-login-container {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--mobile-spacing);
+  background: var(--mobile-bg);
+  position: relative;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* لو المحتوى أطول من الشاشة (بعد فتح الكيبورد مثلاً) — يبدأ من الأعلى
+   بدل التوسيط الصارم الذي يدفع الزر خارج حدود الرؤية */
+@media (max-height: 700px) {
+  .mobile-login-container {
+    justify-content: flex-start;
+    padding-top: calc(var(--mobile-spacing) * 1.5);
+    padding-bottom: calc(var(--mobile-spacing) * 2);
+  }
+}
+
+.mobile-login-header {
+  text-align: center;
+  color: var(--mobile-text);
+  margin-bottom: 32px;
+}
+
+.mobile-login-logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.mobile-login-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--mobile-text);
+}
+
+.mobile-login-subtitle {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: var(--mobile-text);
+}
+
+.mobile-login-desc {
+  font-size: 14px;
+  color: var(--mobile-text-muted);
+  margin: 0;
+}
+
+.mobile-login-form {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: var(--mobile-radius);
+  padding: 26px 24px;
+  box-shadow: var(--mobile-shadow);
+}
+
+.mobile-form-group {
+  margin-bottom: 24px;
+}
+
+.mobile-form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mobile-text);
+  margin-bottom: 8px;
+}
+
+.mobile-form-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid var(--mobile-border);
+  border-radius: 8px;
+  background: var(--mobile-bg);
+  color: var(--mobile-text);
+  transition: all 0.2s;
+  -webkit-appearance: none;
+}
+
+.mobile-form-input:focus {
+  outline: none;
+  border-color: var(--mobile-primary);
+  box-shadow: 0 0 0 3px rgba(122, 16, 32, 0.12);
+}
+
+.mobile-submit-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: var(--mobile-primary);
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(122, 16, 32, 0.3);
+  touch-action: manipulation;
+}
+
+.mobile-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.mobile-faceid-opt-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--mobile-text-muted);
+  cursor: pointer;
+}
+.mobile-faceid-opt-in input { width: 20px; height: 20px; accent-color: var(--mobile-primary); }
+
+.mobile-faceid-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--mobile-surface);
+  border: 1px solid var(--mobile-border);
+  border-radius: var(--mobile-radius);
+  font-size: 16px;
+  color: var(--mobile-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.mobile-faceid-btn:active { transform: scale(0.98); }
+.faceid-icon { font-size: 22px; }
+
+.mobile-login-use-password { margin-top: 16px; text-align: center; }
+.mobile-link-btn {
+  background: none;
+  border: none;
+  color: var(--mobile-text-muted);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.btn-icon {
+  font-size: 20px;
+}
+
+.mobile-login-footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--mobile-text-muted);
+  font-size: 12px;
+  max-width: 400px;
+}
+
+/* ============ BRANCH SELECTION ============ */
+.mobile-branch-select {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--mobile-spacing);
+  background: var(--mobile-bg);
+  overflow-y: auto;
+  padding-top: calc(var(--mobile-safe-area-top) + var(--mobile-spacing));
+  padding-bottom: calc(var(--mobile-safe-area-bottom) + var(--mobile-spacing));
+}
+
+.mobile-branch-header {
+  text-align: center;
+  color: var(--mobile-text);
+  margin-bottom: 32px;
+}
+
+.mobile-branch-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.mobile-branch-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--mobile-text);
+}
+
+.mobile-branch-header p {
+  font-size: 16px;
+  color: var(--mobile-text-muted);
+  margin: 0;
+}
+
+.mobile-branch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.mobile-branch-card {
+  background: white;
+  border-radius: var(--mobile-radius);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--mobile-shadow);
+  touch-action: manipulation;
+  border: none;
+  width: 100%;
+}
+
+.mobile-branch-card:active {
+  transform: scale(0.98);
+}
+
+.mobile-branch-card .branch-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.mobile-branch-card .branch-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mobile-text);
+  margin: 0;
+}
+
+/* ============ APP HEADER ============ */
+.mobile-header {
+  height: calc(var(--mobile-header-height) + var(--mobile-safe-area-top));
+  background: white;
+  border-bottom: 1px solid var(--mobile-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--mobile-spacing);
+  padding-top: var(--mobile-safe-area-top);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.mobile-menu-btn,
+.mobile-logout-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.2s;
+  touch-action: manipulation;
+  padding: 0;
+}
+
+.mobile-menu-btn:active,
+.mobile-logout-btn:active {
+  background: var(--mobile-surface);
+}
+
+.mobile-header-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mobile-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mobile-text);
+  flex-shrink: 0;
+}
+
+.mobile-header-subtitle {
+  font-size: 12px;
+  color: var(--mobile-text-muted);
+}
+
+.mobile-branch-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--mobile-primary);
+  color: white;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============ SIDEBAR DRAWER (OFF-CANVAS) ============ */
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(82vw, 320px);
+  height: 100vh;
+  height: 100dvh;
+  background: white;
+  box-shadow: -2px 0 16px rgba(0,0,0,0.15);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--mobile-safe-area-top);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.sidebar-open .mobile-sidebar {
+  transform: translateX(0);
+}
+
+.mobile-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--mobile-spacing);
+  border-bottom: 1px solid var(--mobile-border);
+}
+
+.mobile-sidebar-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mobile-close-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.2s;
+  touch-action: manipulation;
+  padding: 0;
+}
+
+.mobile-close-btn:active {
+  background: var(--mobile-surface);
+}
+
+.mobile-sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--mobile-spacing);
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-nav-group {
+  margin-bottom: 24px;
+}
+
+.mobile-nav-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mobile-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+}
+
+.mobile-nav-item-sidebar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px 12px;
+  border: none;
+  background: transparent;
+  text-align: right;
+  font-size: 16px;
+  color: var(--mobile-text);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+  touch-action: manipulation;
+  margin-bottom: 4px;
+}
+
+.mobile-nav-item-sidebar:active {
+  background: var(--mobile-surface);
+}
+
+.mobile-nav-item-sidebar.active {
+  background: var(--mobile-primary);
+  color: white;
+}
+
+.mobile-nav-item-sidebar .nav-icon {
+  margin-inline-start: 12px;
+  font-size: 20px;
+}
+
+/* ============ SIDEBAR OVERLAY (BACKDROP) ============ */
+.mobile-sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+body.sidebar-open .mobile-sidebar-overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ============ MAIN CONTENT ============ */
+.mobile-main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: calc(var(--mobile-bottom-nav-height) + var(--mobile-safe-area-bottom));
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 100%;
+  background: var(--mobile-bg);
+  overscroll-behavior-y: contain; /* so pull-to-refresh doesn't trigger browser refresh */
+}
+
+.mobile-main-content-inner {
+  min-height: 100%;
+  transition: transform 0.2s ease-out;
+}
+
+/* Pull-to-refresh (Facebook-style) */
+.pull-to-refresh-indicator {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--mobile-text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: -56px; /* sits above content so it appears when pulling */
+}
+
+.pull-to-refresh-indicator .ptr-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--mobile-border);
+  border-top-color: var(--mobile-primary);
+  border-radius: 50%;
+  animation: none;
+}
+
+.pull-to-refresh-indicator.refreshing .ptr-spinner {
+  animation: ptr-spin 0.8s linear infinite;
+}
+
+@keyframes ptr-spin {
+  to { transform: rotate(360deg); }
+}
+
+#mobile-page-container {
+  min-height: 100%;
+  padding: var(--mobile-spacing);
+  padding-bottom: calc(var(--mobile-bottom-nav-height) + var(--mobile-safe-area-bottom) + 80px);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ── النقدية المتاحة: جزء من الهيدر مش floating ── */
+#screen-app #cash-pill,
+body:has(.mobile-bottom-nav) #cash-pill {
+  /* نلغي الـ fixed تماماً ونحطها في الهيدر */
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: rgba(122,16,32,.08) !important;
+  border: 1px solid rgba(122,16,32,.25) !important;
+  border-radius: 16px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+}
+#screen-app #cash-pill .cash-pill__label,
+body:has(.mobile-bottom-nav) #cash-pill .cash-pill__label {
+  font-size: 10px !important;
+  color: var(--mobile-primary) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: .75;
+}
+#screen-app #cash-pill .cash-pill__value,
+body:has(.mobile-bottom-nav) #cash-pill .cash-pill__value {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: var(--mobile-primary) !important;
+}
+#screen-app #cash-pill .cash-pill__currency,
+body:has(.mobile-bottom-nav) #cash-pill .cash-pill__currency {
+  font-size: 10px !important;
+  color: var(--mobile-primary) !important;
+  opacity: .65;
+}
+/* إلغاء minimized mode على الموبايل */
+#screen-app #cash-pill.minimized,
+body:has(.mobile-bottom-nav) #cash-pill.minimized {
+  width: auto !important;
+  height: auto !important;
+  min-width: unset !important;
+  border-radius: 16px !important;
+  padding: 4px 10px !important;
+}
+
+/* ============ BOTTOM NAVIGATION ============ */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  height: calc(var(--mobile-bottom-nav-height) + var(--mobile-safe-area-bottom));
+  background: white;
+  border-top: 1px solid var(--mobile-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding-top: 8px;
+  padding-bottom: var(--mobile-safe-area-bottom);
+  z-index: 10000;
+  pointer-events: auto;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  touch-action: manipulation;
+  min-height: 60px;
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.95);
+}
+
+.mobile-nav-item.active {
+  color: var(--mobile-primary);
+}
+
+.mobile-nav-item.active .nav-icon {
+  transform: scale(1.1);
+}
+
+.nav-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+  transition: transform 0.2s;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* ============ PAGE STYLES - SINGLE PAGE ENFORCEMENT ============ */
+.mobile-page,
+.page,
+.app-page {
+  display: none !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.mobile-page.active,
+.page.active,
+.app-page.active {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  min-height: 50vh;
+  /* GPU acceleration for smooth rendering */
+  will-change: auto;
+  contain: layout style;
+}
+
+/* Force hide all non-active pages — simple and fast */
+.mobile-page:not(.active),
+.page:not(.active),
+.app-page:not(.active) {
+  display: none !important;
+}
+
+#mobile-page-container .page,
+#mobile-page-container .mobile-page,
+#mobile-page-container .app-page {
+  display: none !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#mobile-page-container .page.active,
+#mobile-page-container .mobile-page.active,
+#mobile-page-container .app-page.active {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+#mobile-page-container .page > *,
+#mobile-page-container .page-inner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ============ شبكات منظّمة خاصة بالموبايل ============ */
+/* KPI cards: عمودين متناسقين على الموبايل، عمود واحد على الشاشات الصغيرة جداً */
+#mobile-page-container .dashboard-kpi-grid,
+#mobile-page-container .kpi-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+@media (max-width: 380px) {
+  #mobile-page-container .dashboard-kpi-grid,
+  #mobile-page-container .kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* حقول الفورم (fields-grid-2/3): عمود واحد دائماً على الموبايل لسهولة الإدخال */
+#mobile-page-container .fields-grid-2,
+#mobile-page-container .fields-grid-3,
+#mobile-page-container .dqe-fields {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+#mobile-page-container .dqe-fields .field {
+  flex: 1 1 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* بطاقات الإدخال اليومي السريع: تأكيد التناسق الكامل على الموبايل */
+#mobile-page-container .dqe-card {
+  width: 100% !important;
+  margin-bottom: 14px !important;
+}
+#mobile-page-container .dqe-action {
+  display: flex !important;
+  justify-content: stretch !important;
+}
+#mobile-page-container .dqe-btn {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#mobile-page-container .dqe-date-bar {
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+#mobile-page-container .dqe-date-input {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* ============ MOBILE PAGE CONTENT ============ */
+#mobile-page-container .page-inner {
+  padding: 14px !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+#mobile-page-container * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Force single column فقط للـ layouts العامة غير المصممة خصيصاً للموبايل.
+   نستثني الشبكات المصممة (KPI, fields, branch) لأنها لها قواعد responsive خاصة بها. */
+#mobile-page-container .dashboard,
+#mobile-page-container .layout {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Hide sidebars and dark panels */
+#mobile-page-container .sidebar,
+#mobile-page-container .side-panel,
+#mobile-page-container .dark-panel,
+#mobile-page-container .bg-panel {
+  display: none !important;
+}
+
+/* Main content full width */
+#mobile-page-container .main,
+#mobile-page-container .main-content,
+#mobile-page-container .content,
+#mobile-page-container .content-wrapper,
+#mobile-page-container .workspace {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* ============ FORMS ============ */
+.mobile-input-group {
+  margin-bottom: 20px;
+}
+
+.mobile-input-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mobile-text);
+  margin-bottom: 8px;
+}
+
+.mobile-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid var(--mobile-border);
+  border-radius: 8px;
+  background: var(--mobile-bg);
+  color: var(--mobile-text);
+  transition: all 0.2s;
+  -webkit-appearance: none;
+}
+
+.mobile-input:focus {
+  outline: none;
+  border-color: var(--mobile-primary);
+  box-shadow: 0 0 0 3px rgba(122, 16, 32, 0.12);
+}
+
+.mobile-select {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid var(--mobile-border);
+  border-radius: 8px;
+  background: var(--mobile-bg);
+  color: var(--mobile-text);
+  -webkit-appearance: none;
+}
+
+.mobile-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid var(--mobile-border);
+  border-radius: 8px;
+  background: var(--mobile-bg);
+  color: var(--mobile-text);
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+.mobile-textarea:focus {
+  outline: none;
+  border-color: var(--mobile-primary);
+  box-shadow: 0 0 0 3px rgba(122, 16, 32, 0.12);
+}
+
+/* ============ BUTTONS ============ */
+.mobile-btn {
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.mobile-btn:active {
+  transform: scale(0.98);
+}
+
+.mobile-btn-primary {
+  background: var(--mobile-primary);
+  color: white;
+}
+
+.mobile-btn-block {
+  width: 100%;
+}
+
+/* ============ TABLES ============ */
+.mobile-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: -var(--mobile-spacing);
+  padding: var(--mobile-spacing);
+}
+
+.mobile-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 600px;
+}
+
+.mobile-table th,
+.mobile-table td {
+  padding: 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--mobile-border);
+}
+
+.mobile-table th {
+  background: var(--mobile-surface);
+  font-weight: 700;
+  color: var(--mobile-text);
+}
+
+/* ============ TOAST ============ */
+.mobile-toast {
+  position: fixed;
+  bottom: calc(var(--mobile-bottom-nav-height) + var(--mobile-safe-area-bottom) + 16px);
+  right: var(--mobile-spacing);
+  left: var(--mobile-spacing);
+  background: var(--mobile-text);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 8px;
+  box-shadow: var(--mobile-shadow);
+  z-index: 3000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s;
+  pointer-events: none;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.mobile-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.mobile-toast.success {
+  background: var(--mobile-success);
+}
+
+.mobile-toast.error {
+  background: var(--mobile-danger);
+}
+
+/* ============ LOADING ============ */
+.mobile-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 5000;
+}
+
+.mobile-loading.show {
+  display: flex;
+}
+
+.mobile-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--mobile-border);
+  border-top-color: var(--mobile-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.mobile-loading-text {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--mobile-text-muted);
+}
+
+/* ============ PREVENT BODY SCROLL WHEN SIDEBAR OPEN ============ */
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (min-width: 768px) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+  
+  .mobile-main-content {
+    padding-bottom: var(--mobile-spacing);
+  }
+  
+  #mobile-page-container {
+    padding-bottom: var(--mobile-spacing);
+  }
+}
+
+/* ============ SAFETY OVERRIDES ============ */
+#screen-app,
+#screen-app > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell,
+.app-body,
+.app-main,
+.workspace,
+.content-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  grid-template-columns: 1fr !important;
+}
+
+.app-sidebar,
+.sidebar,
+.side-panel,
+.dark-panel,
+.bg-panel {
+  display: none !important;
+}
+
+#mobile-page-container,
+#mobile-page-container > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#mobile-page-container {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+#mobile-page-container * {
+  overflow-x: hidden !important;
+}
+
+/* ——— هوية بورجوندي + نوافذ العمليات على الموبايل ——— */
+.mobile-header {
+  background: linear-gradient(135deg, var(--mobile-primary) 0%, var(--mobile-primary-dark) 100%) !important;
+  color: #fff !important;
+  border-bottom: none !important;
+}
+.mobile-header-subtitle,
+.mobile-branch-badge,
+.mobile-menu-btn,
+.mobile-logout-btn {
+  color: #fff !important;
+}
+.mobile-bottom-nav .mobile-nav-item.active {
+  color: var(--mobile-primary) !important;
+}
+.mobile-bottom-nav .mobile-nav-item.active .nav-icon {
+  color: var(--mobile-primary) !important;
+}
+.mobile-submit-btn,
+.mobile-faceid-btn {
+  background: linear-gradient(135deg, var(--mobile-primary) 0%, var(--mobile-primary-dark) 100%) !important;
+  border: none !important;
+}
+.mobile-branch-select h1 {
+  color: var(--mobile-primary) !important;
+}
+.financial-summary-luxury {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+.fin-lux-card--net {
+  background: linear-gradient(135deg, var(--mobile-primary) 0%, var(--mobile-primary-dark) 100%) !important;
+}
+.operation-modal-root.is-open {
+  align-items: flex-end !important;
+  padding: 0 !important;
+}
+.operation-modal-dialog {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 94dvh !important;
+  border-radius: 18px 18px 0 0 !important;
+}
+.operation-in-modal .page-inner {
+  padding: 16px !important;
+}
+#mobile-page-container .btn-primary {
+  background: var(--mobile-primary) !important;
+  border-color: var(--mobile-primary) !important;
+}
+/* أزرار الحفظ/الإضافة الأساسية: عرض كامل وسهولة لمس أعلى على الموبايل */
+#mobile-page-container .form-actions {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+#mobile-page-container .form-actions .btn {
+  width: 100% !important;
+  justify-content: center !important;
+}
+#mobile-page-container .kpi-card .kpi-value {
+  color: var(--mobile-primary) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PERFORMANCE OPTIMIZATIONS
+   ════════════════════════════════════════════════════════════════ */
+
+/* تسريع الـ touch interactions */
+.mobile-nav-item,
+.mobile-menu-btn,
+.mobile-logout-btn,
+.btn,
+button {
+  touch-action: manipulation; /* يلغي الـ 300ms click delay */
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+/* GPU acceleration للأجزاء المتحركة فقط */
+.mobile-sidebar {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* منع reflow غير ضروري */
+.mobile-main-content {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* تحسين scroll على iOS */
+#mobile-page-container {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* إلغاء transitions غير ضرورية تبطئ الـ render */
+#mobile-page-container .page,
+#mobile-page-container .mobile-page,
+#mobile-page-container .app-page {
+  transition: none !important;
+  animation: none !important;
+}
+#mobile-page-container .page.active,
+#mobile-page-container .mobile-page.active,
+#mobile-page-container .app-page.active {
+  animation: mobile-page-in 0.18s ease both;
+}
+@keyframes mobile-page-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mobile-page-container .page.active,
+  #mobile-page-container .mobile-page.active,
+  #mobile-page-container .app-page.active {
+    animation: none;
+  }
+}

@@ -1,0 +1,135 @@
+/* ================================================================
+   FINAL POLISH — لمسات أخيرة راقية
+   تحسينات بصرية خفيفة فوق التصميم الموجود، بدون تكرار أو تعارض
+   ================================================================ */
+
+/* ── 1. Save indicator: حركة أنعم وأرقى ── */
+#pharma-save-indicator {
+  transition: transform .35s cubic-bezier(.22,.68,0,1.15), opacity .3s ease !important;
+  backdrop-filter: blur(8px) saturate(160%);
+}
+#pharma-save-indicator.si--success .si-icon {
+  animation: si-pop .35s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes si-pop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ── 2. Buttons: micro-interaction أرقى عند الحفظ ── */
+.btn--saving {
+  position: relative;
+  pointer-events: none;
+  opacity: .72;
+}
+.btn--saving::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: btn-shimmer 1.1s linear infinite;
+}
+@keyframes btn-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── 3. Cards: ظل أنعم عند التمرير، انتقال أسرع وأنقى ── */
+.kpi-card,
+.section-box,
+.dashboard-panel,
+.fin-lux-card {
+  transition: transform .18s cubic-bezier(.22,.68,0,1.1), box-shadow .22s ease !important;
+}
+.kpi-card:hover,
+.dashboard-panel:hover {
+  transform: translateY(-2px);
+}
+
+/* ── 4. تمييز كارت الربح المتوقع بنبضة ذهبية خفيفة عند ظهوره ── */
+.fin-lux-card--expected {
+  position: relative;
+  overflow: hidden;
+}
+.fin-lux-card--expected::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 40%, rgba(201,168,76,.18) 50%, transparent 60%);
+  background-size: 250% 100%;
+  animation: expected-glow 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes expected-glow {
+  0%, 100% { background-position: 200% 0; }
+  50%      { background-position: -50% 0; }
+}
+
+/* ── 5. الجداول: حد فاصل أنعم بين الصفوف + hover أرقى ── */
+table tbody tr {
+  transition: background-color .12s ease;
+}
+
+/* ── 6. Page transitions: دخول أنعم وأسرع ── */
+section.page.active,
+div.page.active {
+  animation: page-in-smooth .2s cubic-bezier(.22,.68,0,1.08) both !important;
+}
+@keyframes page-in-smooth {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  section.page.active, div.page.active { animation: none !important; }
+}
+
+/* ── 7. Scrollbar أنحف وأرقى في كل مكان ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(122,16,32,.22);
+  border-radius: 10px;
+  transition: background .2s;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(122,16,32,.42); }
+
+/* ── 8. Focus ring أرقى وأخف من الافتراضي ── */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(201,168,76,.55) !important;
+  outline-offset: 1px !important;
+}
+
+/* ── 9. Cloud sync indicator: نبضة هادئة بدل ظهور فجائي ── */
+#cloud-sync-indicator {
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* ── 10. أزرار صغيرة (sm) أكثر إحكاماً بصرياً ── */
+.btn-sm {
+  letter-spacing: 0.01em;
+}
+
+/* ── 11. عدد الفروع/الكروت في الشبكات: محاذاة أدق على الموبايل ── */
+@media (max-width: 480px) {
+  .dashboard-kpi-grid,
+  .kpi-grid {
+    gap: 10px !important;
+  }
+}
+
+/* ── 12. تحسين خفيف على عناصر input للأرقام: محاذاة دقيقة ── */
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 13. تابلات الـ tooltip / badge الصغيرة: ظل خفيف موحّد ── */
+.badge-soft,
+.status-chip {
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}

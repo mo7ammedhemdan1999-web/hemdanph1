@@ -1,0 +1,1619 @@
+/* Luxury UI Theme - Premium Enterprise Dashboard */
+
+:root {
+  /* Brand — أحمر دم غزال + أبيض */
+  --brand-primary: #7A1020;
+  --brand-primary-dark: #5C0818;
+  --brand-primary-light: #A61D32;
+  --brand-surface: #FFFFFF;
+  --brand-surface-soft: #FBF7F7;
+  --brand-text: #1C1214;
+  --brand-text-muted: #6B5A5E;
+  --brand-border: #E8D8DC;
+  --brand-on-primary: #FFFFFF;
+  --brand-shadow: 0 8px 32px rgba(122, 16, 32, 0.08);
+
+  /* Colors (mapped to brand) */
+  --premium-bg: var(--brand-surface-soft);
+  --premium-bg-card: var(--brand-surface);
+  --premium-text: var(--brand-text);
+  --premium-text-muted: var(--brand-text-muted);
+  --premium-primary: var(--brand-primary);
+  --premium-primary-dark: var(--brand-primary-dark);
+  --premium-accent: var(--brand-primary-light);
+  --premium-success: #2d6a4f;
+  --premium-warning: #b45309;
+  --premium-danger: #991b1b;
+  --premium-border: var(--brand-border);
+  
+  /* Shadows */
+  --premium-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --premium-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --premium-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -1px rgba(0, 0, 0, 0.06);
+  --premium-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Missing bg-soft and border-light */
+  --premium-bg-soft: #f8f5f5;
+  --premium-border-light: rgba(232, 216, 220, 0.5);
+  
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 64px;
+}
+
+/* Dark Mode Overrides (if needed, based on body class) */
+body.theme-luxury {
+  --premium-bg: #0f172a;
+  --premium-bg-card: #1e293b;
+  --premium-bg-soft: #162032;
+  --premium-text: #f8fafc;
+  --premium-text-muted: #94a3b8;
+  --premium-border: #334155;
+  --premium-border-light: rgba(51, 65, 85, 0.5);
+  --premium-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --premium-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+}
+
+body.theme-dark {
+  --premium-bg: #0d1117;
+  --premium-bg-card: #161b22;
+  --premium-bg-soft: #1a2030;
+  --premium-border-light: rgba(48, 54, 61, 0.5);
+}
+
+body.theme-corporate {
+  --premium-bg-soft: #f4f6f9;
+  --premium-border-light: rgba(203, 213, 225, 0.5);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  touch-action: manipulation;
+}
+body {
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--premium-bg);
+  color: var(--premium-text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ========== LAYOUT ========== */
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.app-sidebar {
+  width: var(--sidebar-width) !important;
+  height: 100vh !important;
+  background: var(--premium-bg-card) !important;
+  border-right: 1px solid var(--premium-border) !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 1000 !important;
+  overflow-y: auto !important;
+  transition: transform 0.3s ease !important;
+  padding: 20px 16px !important;
+  box-shadow: var(--premium-shadow-sm) !important;
+}
+
+[dir="rtl"] .app-sidebar {
+  right: 0 !important;
+  left: auto !important;
+  border-right: none !important;
+  border-left: 1px solid var(--premium-border) !important;
+}
+
+/* Main Content Wrapper */
+.app-main {
+  flex: 1 !important;
+  margin-left: var(--sidebar-width) !important;
+  width: calc(100% - var(--sidebar-width)) !important;
+  min-height: 100vh !important;
+  background: var(--premium-bg) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: margin 0.3s ease, width 0.3s ease !important;
+}
+
+[dir="rtl"] .app-main {
+  margin-left: 0 !important;
+  margin-right: var(--sidebar-width) !important;
+}
+
+/* Header */
+.app-header {
+  height: var(--header-height) !important;
+  background: var(--premium-bg-card) !important;
+  border-bottom: 1px solid var(--premium-border) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 24px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 900 !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Page Content */
+.page-content {
+  padding: 24px !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+
+/* ========== COMPONENTS ========== */
+
+/* Cards */
+.card, .dashboard-card {
+  background: var(--premium-bg-card) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--premium-border) !important;
+  box-shadow: var(--premium-shadow) !important;
+  padding: 20px !important;
+  margin-bottom: 24px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.card:hover, .dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--premium-shadow-lg) !important;
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  border: 1px solid transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.btn-primary {
+  background: var(--premium-primary) !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background: var(--premium-primary-dark) !important;
+}
+
+.btn-outline {
+  background: transparent !important;
+  border: 1px solid var(--premium-border) !important;
+  color: var(--premium-text) !important;
+}
+
+.btn-outline:hover {
+  background: var(--premium-bg) !important;
+  border-color: var(--premium-text-muted) !important;
+}
+
+/* Inputs */
+.form-control, input[type="text"], input[type="number"], input[type="date"], select {
+  width: 100% !important;
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--premium-border) !important;
+  background: var(--premium-bg-card) !important;
+  color: var(--premium-text) !important;
+  font-size: 14px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.form-control:focus, input:focus, select:focus {
+  outline: none !important;
+  border-color: var(--premium-primary) !important;
+  box-shadow: 0 0 0 3px rgba(122, 16, 32, 0.12) !important;
+}
+
+.sidebar-item.active,
+.sidebar-item:hover {
+  background: rgba(122, 16, 32, 0.08) !important;
+  color: var(--brand-primary) !important;
+}
+.sidebar-item.active {
+  border-inline-start: 3px solid var(--brand-primary) !important;
+  font-weight: 700 !important;
+}
+
+.kpi-card {
+  border: 1px solid var(--brand-border) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+.kpi-card .kpi-value {
+  color: var(--brand-primary) !important;
+  font-weight: 800 !important;
+}
+
+.financial-summary-luxury {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+@media (max-width: 1100px) {
+  .financial-summary-luxury { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .financial-summary-luxury { grid-template-columns: 1fr; }
+}
+.fin-lux-card {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: var(--brand-shadow);
+  border-top: 3px solid var(--brand-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fin-lux-card--net {
+  background: linear-gradient(145deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
+  border: none;
+  border-top: none;
+}
+.fin-lux-card--net .fin-lux-label,
+.fin-lux-card--net .fin-lux-value {
+  color: var(--brand-on-primary) !important;
+}
+/* الربح المتوقع */
+.fin-lux-card--expected {
+  background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1.5px solid #86efac;
+  border-top: 3px solid #16a34a;
+}
+.fin-lux-card--expected .fin-lux-label {
+  color: #15803d;
+}
+.fin-lux-card--expected .fin-lux-value {
+  color: #15803d;
+}
+.fin-lux-table tr.fin-lux-expected td {
+  background: rgba(22, 163, 74, 0.06);
+  color: #15803d;
+  font-weight: 700;
+  font-style: italic;
+}
+.fin-lux-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-text-muted);
+}
+.fin-lux-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--brand-primary);
+  direction: ltr;
+  text-align: right;
+}
+.fin-lux-table-wrap {
+  margin-top: var(--space-4);
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--brand-surface);
+}
+.fin-lux-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.fin-lux-table th,
+.fin-lux-table td {
+  padding: 14px 18px;
+  text-align: right;
+  border-bottom: 1px solid var(--brand-border);
+}
+.fin-lux-table th {
+  background: var(--brand-surface-soft);
+  font-weight: 700;
+}
+.fin-lux-table tr.fin-lux-total td {
+  border-bottom: none;
+  font-weight: 800;
+  background: rgba(122, 16, 32, 0.06);
+}
+.fin-lux-table .num {
+  direction: ltr;
+  text-align: left;
+  font-weight: 700;
+}
+.fin-lux-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--brand-text-muted);
+  font-weight: 600;
+}
+
+/* ——— نافذة العمليات (بيع، شراء، …) ——— */
+.operation-modal-root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.operation-modal-root.is-open {
+  display: flex;
+}
+.operation-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 18, 20, 0.52);
+  backdrop-filter: blur(6px);
+}
+.operation-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 96vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--brand-surface);
+  border-radius: 20px;
+  box-shadow: 0 28px 80px rgba(28, 18, 20, 0.28);
+  border: 1px solid var(--brand-border);
+  overflow: hidden;
+  animation: opModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes opModalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.operation-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
+  color: var(--brand-on-primary);
+  flex-shrink: 0;
+}
+.operation-modal-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.operation-modal-close {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.operation-modal-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.operation-modal-body {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+.operation-in-modal.page {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  left: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+.operation-in-modal .page-header {
+  display: none !important;
+}
+.operation-in-modal .page-inner {
+  padding: 20px 22px 24px !important;
+}
+.operation-in-modal .form-page-card,
+.operation-in-modal .form-card {
+  border-radius: 14px !important;
+  border: 1px solid var(--brand-border) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+body.modal-operation-open #app-main {
+  overflow: hidden !important;
+}
+
+/* Tables */
+.table-container {
+  overflow-x: auto !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--premium-border) !important;
+}
+
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 14px !important;
+}
+
+th {
+  background: var(--premium-bg) !important;
+  color: var(--premium-text-muted) !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--premium-border) !important;
+  white-space: nowrap !important;
+}
+
+[dir="rtl"] th {
+  text-align: right !important;
+}
+
+td {
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--premium-border) !important;
+  color: var(--premium-text) !important;
+}
+
+tr:last-child td {
+  border-bottom: none !important;
+}
+
+tr:hover td {
+  background-color: rgba(0,0,0,0.02) !important;
+}
+
+/* ========== DASHBOARD GRID ========== */
+
+.dashboard-grid {
+  display: grid !important;
+  gap: 24px !important;
+  grid-template-columns: 1fr !important;
+}
+
+/* Top Toolbar */
+.dashboard-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: var(--premium-bg-card) !important;
+  padding: 16px 24px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--premium-border) !important;
+  margin-bottom: 24px !important;
+}
+
+.dashboard-title-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.page-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+.branch-badge {
+  padding: 4px 12px !important;
+  background: var(--premium-primary) !important;
+  color: white !important;
+  border-radius: 20px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.dashboard-filters {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+/* KPI Cards */
+.kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 20px !important;
+  margin-bottom: 24px !important;
+}
+
+.kpi-card {
+  background: var(--premium-bg-card) !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+  border: 1px solid var(--premium-border) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.kpi-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 4px !important;
+  height: 100% !important;
+  background: var(--premium-primary) !important;
+}
+
+.kpi-title {
+  font-size: 14px !important;
+  color: var(--premium-text-muted) !important;
+  font-weight: 500 !important;
+}
+
+.kpi-value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: var(--premium-text) !important;
+}
+
+.kpi-trend {
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.kpi-trend.positive { color: var(--premium-success) !important; }
+.kpi-trend.negative { color: var(--premium-danger) !important; }
+
+/* Dashboard Tables Grid */
+.dashboard-tables-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 2fr !important; /* 1/3 and 2/3 split */
+  gap: 24px !important;
+}
+
+/* ========== HTML ALIASES (Applied globally, overridden by mobile below) ========== */
+
+/* Map existing HTML classes to premium styles */
+.page-inner {
+  padding: 24px !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+
+.section-box {
+  background: var(--premium-bg-card) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--premium-border) !important;
+  box-shadow: var(--premium-shadow) !important;
+  padding: 20px !important;
+  margin-bottom: 24px !important;
+}
+
+.dashboard-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 20px !important;
+  margin-bottom: 24px !important;
+}
+
+.dashboard-panel {
+  background: var(--premium-bg-card) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--premium-border) !important;
+  box-shadow: var(--premium-shadow) !important;
+  padding: 20px !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.panel-scrollable {
+  max-height: 500px !important; /* Fixed height for scrolling */
+}
+
+.panel-scrollable .table-responsive {
+  overflow-y: auto !important;
+  flex: 1 !important;
+}
+
+.dashboard-filter-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  margin-bottom: 20px !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+}
+
+.dashboard-filter-controls {
+  display: flex !important;
+  gap: 16px !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+}
+
+.filter-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  margin: 0 0 4px 0 !important;
+}
+
+.filter-subtitle {
+  font-size: 14px !important;
+  color: var(--premium-text-muted) !important;
+  margin: 0 !important;
+}
+
+.filter-actions {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+/* ========== MOBILE RESPONSIVENESS ========== */
+
+/* Header Menu Toggle */
+.header-menu-toggle {
+  display: none !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--premium-text) !important;
+  font-size: 24px !important;
+  cursor: pointer !important;
+  padding: 8px !important;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.35); /* Darker backdrop as requested */
+  z-index: 950;
+  backdrop-filter: blur(2px);
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+/* Show overlay when body has sidebar-open class */
+body.sidebar-open .sidebar-overlay {
+  display: block !important;
+  opacity: 1;
+}
+
+@media (max-width: 992px) {
+  /* Layout Adjustments */
+  body {
+    overflow-x: hidden;
+  }
+
+  body.sidebar-open {
+    overflow: hidden; /* Prevent scrolling when sidebar is open */
+  }
+
+  .app-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 82vw !important;
+    max-width: 320px !important;
+    z-index: 1000 !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transform: translateX(100%) !important; /* Default hidden RTL */
+    box-shadow: 0 0 20px rgba(0,0,0,0.2) !important;
+  }
+  
+  [dir="ltr"] .app-sidebar {
+    transform: translateX(-100%) !important; /* Default hidden LTR */
+  }
+
+  /* Open state controlled by body class */
+  body.sidebar-open .app-sidebar {
+    transform: translateX(0) !important;
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  
+  /* Toggle Button Visibility */
+  .header-menu-toggle {
+    display: block !important;
+  }
+}
+
+/* ========== MOBILE CONTENT FIXES (<= 768px) ========== */
+@media (max-width: 768px) {
+  /* ========== SINGLE PAGE VISIBILITY ENFORCEMENT (MOBILE) ========== */
+  .page,
+  .app-page {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+    opacity: 0 !important;
+  }
+  
+  .page.active,
+  .app-page.active {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: relative !important;
+    left: auto !important;
+    opacity: 1 !important;
+  }
+  
+  /* Force hide all non-active pages */
+  .page:not(.active),
+  .app-page:not(.active) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+    opacity: 0 !important;
+  }
+
+  /* ========== FIX .app-body FLEX LAYOUT ========== */
+  .app-body {
+    display: block !important;
+    flex-direction: column !important;
+  }
+
+  [dir="rtl"] .app-body {
+    flex-direction: column !important;
+  }
+
+  /* ========== SIDEBAR OFF-CANVAS ========== */
+  .app-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    width: min(82vw, 320px) !important;
+    z-index: 2000 !important;
+    transform: translateX(100%) !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: -2px 0 16px rgba(0,0,0,0.15) !important;
+  }
+
+  [dir="ltr"] .app-sidebar {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(-100%) !important;
+  }
+
+  /* Sidebar open state */
+  body.sidebar-open .app-sidebar {
+    transform: translateX(0) !important;
+  }
+
+  /* Sidebar does NOT participate in layout */
+  .app-sidebar {
+    order: unset !important;
+  }
+
+  /* ========== SIDEBAR OVERLAY (BACKDROP) ========== */
+  .sidebar-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0,0,0,0.5) !important;
+    z-index: 1999 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s !important;
+  }
+
+  body.sidebar-open .sidebar-overlay {
+    opacity: 1 !important;
+    pointer-events: all !important;
+  }
+
+  /* ========== MAIN CONTENT FULL WIDTH ========== */
+  .app-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    order: unset !important;
+  }
+
+  [dir="rtl"] .app-main {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  /* 1. Force Main Wrappers to Full Width */
+  .app-main, 
+  .page-inner, 
+  .page-content, 
+  .container, 
+  .main-content,
+  .workspace,
+  .form-page-container,
+  .login-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Kill Narrow Columns & Fixed Widths */
+  .section-box,
+  .dashboard-panel,
+  .card,
+  .panel,
+  .dashboard-filters,
+  .form-page-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* 3. Fix Grid/Flex Layouts (Force Single Column) */
+  .dashboard-grid,
+  .dashboard-tables-grid,
+  .kpi-grid,
+  .dashboard-kpi-grid,
+  .grid-2-col,
+  .grid-3-col {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* 4. Remove Dark Empty Block & Height Fixes */
+  .dashboard-panel,
+  .section-box {
+    height: auto !important;
+    min-height: auto !important;
+    flex: none !important; /* Stop flexing to fill height */
+  }
+
+  .panel-scrollable {
+    max-height: none !important; /* Let it grow naturally */
+    overflow: visible !important;
+  }
+  
+  /* Allow horizontal scroll for tables only */
+  .table-responsive,
+  .table-container {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /* 5. Header Tools Stacking */
+  .dashboard-toolbar,
+  .dashboard-filter-header,
+  .dashboard-filter-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .filter-actions {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-top: 8px !important;
+  }
+
+  .filter-actions .btn {
+    flex: 1 !important;
+    text-align: center !important;
+  }
+  
+  /* Field Inputs Full Width */
+  .field, .field input, .field select {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* ========== MOBILE DASHBOARD LAYOUT (<= 480px) ========== */
+  @media (max-width: 480px) {
+    /* Dashboard Page Container */
+    #page-dashboard .page-inner {
+      padding: 12px !important;
+    }
+
+    /* ========== COMPACT TOOLBAR CARD ========== */
+    .dashboard-filters {
+      padding: 12px !important;
+      margin-bottom: 12px !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+      max-width: 100% !important;
+    }
+
+    .dashboard-filter-header {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+      align-items: flex-start !important;
+    }
+
+    .dashboard-filter-header > div:first-child {
+      width: 100% !important;
+    }
+
+    .filter-title {
+      font-size: 16px !important;
+      margin: 0 0 4px 0 !important;
+    }
+
+    .filter-subtitle {
+      font-size: 12px !important;
+      margin: 0 !important;
+    }
+
+    .header-actions {
+      width: 100% !important;
+      margin-top: 8px !important;
+    }
+
+    .btn-print-page {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 10px 16px !important;
+      font-size: 14px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* ========== DATE RANGE CONTROLS ========== */
+    .dashboard-filter-controls {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .dashboard-filter-controls .field {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    .dashboard-filter-controls .field label {
+      font-size: 12px !important;
+      margin-bottom: 6px !important;
+      display: block !important;
+    }
+
+    .dashboard-filter-controls .field input,
+    .dashboard-filter-controls .field select {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 10px 12px !important;
+      font-size: 14px !important;
+      box-sizing: border-box !important;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+    }
+
+    /* Date inputs in 2-column grid */
+    .dashboard-filter-controls > .field:nth-child(1),
+    .dashboard-filter-controls > .field:nth-child(2) {
+      display: inline-block !important;
+      width: calc(50% - 5px) !important;
+      vertical-align: top !important;
+    }
+
+    [dir="rtl"] .dashboard-filter-controls > .field:nth-child(1) {
+      margin-left: 5px !important;
+      margin-right: 0 !important;
+    }
+
+    [dir="rtl"] .dashboard-filter-controls > .field:nth-child(2) {
+      margin-right: 5px !important;
+      margin-left: 0 !important;
+    }
+
+    /* Stack date inputs at very narrow screens */
+    @media (max-width: 360px) {
+      .dashboard-filter-controls > .field:nth-child(1),
+      .dashboard-filter-controls > .field:nth-child(2) {
+        width: 100% !important;
+        display: block !important;
+        margin: 0 0 10px 0 !important;
+      }
+    }
+
+    /* ========== QUICK FILTERS (SEGMENTED CONTROL) ========== */
+    .filter-actions {
+      display: flex !important;
+      gap: 8px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding-bottom: 4px !important;
+      margin-top: 4px !important;
+      box-sizing: border-box !important;
+    }
+
+    .filter-actions::-webkit-scrollbar {
+      height: 2px !important;
+    }
+
+    .filter-actions .quick-filter {
+      flex: 1 !important;
+      min-width: 80px !important;
+      padding: 8px 12px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+
+    /* ========== KPI CARDS GRID (2 PER ROW) ========== */
+    .dashboard-kpi-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .kpi-card {
+      padding: 12px !important;
+      min-height: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+    }
+
+    .kpi-header {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      margin-bottom: 4px !important;
+    }
+
+    .kpi-label {
+      font-size: 11px !important;
+      line-height: 1.2 !important;
+      margin: 0 !important;
+    }
+
+    .kpi-icon {
+      font-size: 16px !important;
+      flex-shrink: 0 !important;
+    }
+
+    .kpi-value {
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      text-align: center !important;
+      line-height: 1.2 !important;
+      margin: 0 !important;
+    }
+
+    [dir="rtl"] .kpi-card {
+      text-align: right !important;
+    }
+
+    [dir="rtl"] .kpi-value {
+      text-align: center !important;
+    }
+
+    /* ========== DASHBOARD GRID (SINGLE COLUMN) ========== */
+    .dashboard-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+      margin-bottom: 12px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .dashboard-grid > * {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    /* ========== SECTION BOXES ========== */
+    .section-box {
+      padding: 12px !important;
+      margin-bottom: 12px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .section-title {
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      margin-bottom: 10px !important;
+      padding-bottom: 8px !important;
+      border-bottom: 1px solid var(--premium-border, #e5e7eb) !important;
+    }
+
+    /* ========== REDUCE SPACING ========== */
+    .page-inner {
+      padding: 12px !important;
+    }
+
+    .dashboard-panel {
+      padding: 12px !important;
+      margin-bottom: 12px !important;
+      min-height: auto !important;
+      height: auto !important;
+    }
+
+    /* ========== PREVENT OVERFLOW ========== */
+    #page-dashboard * {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    #page-dashboard input,
+    #page-dashboard select,
+    #page-dashboard button,
+    #page-dashboard .btn {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* ========== REMOVE EXCESSIVE SPACING ========== */
+    .dashboard-filter-header,
+    .dashboard-filter-controls,
+    .filter-actions {
+      margin: 0 !important;
+    }
+
+    .dashboard-filter-controls .field {
+      margin-bottom: 10px !important;
+    }
+
+    .dashboard-filter-controls .field:last-child {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  /* 6. Safety & KPI Stacking */
+  img, svg, canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  
+  .kpi-card {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  
+  /* Hide Decorative Backgrounds/Shines on Mobile to prevent blocks */
+  .luxury-logo-shine,
+  .luxury-logo-particles {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE OPTIMIZATIONS (Max-width: 480px)
+   Target: iPhone 17 and similar mobile devices
+   ========================================================================== */
+@media (max-width: 480px) {
+
+  /* 1. General Layout Fixes */
+  body.is-mobile {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+  
+  body.is-mobile .app-main {
+    width: 100vw !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+  }
+  
+  body.is-mobile .page-inner {
+    padding: 12px 0 !important;
+    width: 100% !important;
+  }
+
+  /* 2. Top Filter Card - Vertical Stack */
+  body.is-mobile .dashboard-filters,
+  body.is-mobile .dash-toolbar-card {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 16px !important;
+    height: auto !important;
+    align-items: stretch !important;
+  }
+
+  /* Header Section */
+  body.is-mobile .dashboard-filter-header {
+    width: 100% !important;
+    margin-bottom: 0 !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Date Controls Section */
+  body.is-mobile .dashboard-filter-controls,
+  body.is-mobile .dash-toolbar-dates {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  body.is-mobile .dashboard-filter-controls .field {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Date Inputs - Fixed Height & Touch Target */
+  body.is-mobile input[type="date"] {
+    width: 100% !important;
+    min-height: 48px !important; /* Touch target */
+    font-size: 16px !important; /* Prevent iOS zoom */
+    padding: 8px 12px !important;
+    direction: ltr !important; /* Force LTR for numbers */
+    text-align: right !important; /* Align text to right */
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-color: var(--input-bg, #fff) !important;
+  }
+  
+  /* Labels */
+  body.is-mobile .field label {
+    display: block !important;
+    margin-bottom: 6px !important;
+    text-align: right !important; /* Ensure RTL labels */
+  }
+
+  /* Quick Filter Buttons */
+  body.is-mobile .filter-actions,
+  body.is-mobile .dash-toolbar-quick {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+  }
+  
+  body.is-mobile .quick-filter {
+    width: 100% !important;
+    padding: 10px 4px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* Print Button - Full Width at Bottom */
+  body.is-mobile .dash-toolbar-actions,
+  body.is-mobile .print-section-btn-wrapper {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+    display: flex !important;
+  }
+  
+  body.is-mobile .btn-print-page {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 48px !important;
+    font-size: 16px !important;
+    margin: 0 !important;
+  }
+
+  /* 3. KPI Cards - 2 Columns Grid */
+  body.is-mobile .kpi-grid,
+  body.is-mobile .dashboard-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  body.is-mobile .kpi-card {
+    padding: 12px !important;
+    min-height: 100px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  body.is-mobile .kpi-value {
+    font-size: 18px !important;
+    margin: 4px 0 !important;
+  }
+  
+  body.is-mobile .kpi-title {
+    font-size: 12px !important;
+  }
+
+  /* 4. Tables - Horizontal Scroll */
+  body.is-mobile .table-responsive,
+  body.is-mobile .dashboard-tables-grid {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  
+  body.is-mobile table {
+    min-width: 600px !important; /* Force scroll */
+  }
+
+  body.is-mobile .dashboard-tables-grid {
+    /* Reset grid for tables container on mobile */
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  /* 5. Available Cash Pill - compact pill on mobile (above bottom nav) */
+  body.is-mobile #cash-pill {
+    position: fixed !important;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px) + 10px) !important;
+    left: 12px !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: 160px !important;
+    border-radius: 20px !important;
+    padding: 6px 12px !important;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    background: rgba(30, 41, 59, 0.92) !important;
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+    z-index: 9998 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    transition: all 0.25s ease !important;
+  }
+  [dir="rtl"] body.is-mobile #cash-pill {
+    left: auto !important;
+    right: 12px !important;
+  }
+
+  /* Minimized State (triggered by JS) - small circle */
+  body.is-mobile #cash-pill.minimized {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: calc(70px + env(safe-area-inset-bottom, 20px) + 12px) !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    background: var(--premium-primary, #3b82f6) !important;
+  }
+  [dir="rtl"] body.is-mobile #cash-pill.minimized {
+    left: auto !important;
+    right: 12px !important;
+  }
+
+  body.is-mobile #cash-pill.minimized .cash-pill__label,
+  body.is-mobile #cash-pill.minimized .cash-pill__currency {
+    display: none !important;
+  }
+
+  body.is-mobile #cash-pill.minimized .cash-pill__value {
+    font-size: 11px !important;
+    color: white !important;
+    white-space: nowrap !important;
+  }
+
+  body.is-mobile #cash-pill .cash-pill__value {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+  }
+
+  body.is-mobile #cash-pill .cash-pill__label {
+    color: rgba(255,255,255,0.85) !important;
+    font-size: 10px !important;
+  }
+
+  body.is-mobile #cash-pill .cash-pill__currency {
+    font-size: 9px !important;
+    color: rgba(255,255,255,0.7) !important;
+  }
+
+  body.is-mobile .app-main {
+    padding-bottom: 72px !important;
+  }
+}
+
+/* ========== صفحات البيت — مصروفات المنزل + تقرير مصروفات البيت: تثبيت التنسيق وعدم نزول المحتوى ========== */
+.app-main:has(#page-home-dashboard.active),
+.app-main:has(#page-home-benef.active),
+.app-main:has(#page-home-exp.active),
+.app-main:has(#page-home-report.active) {
+  padding-top: 0 !important;
+}
+.workspace:has(#page-home-dashboard.active),
+.workspace:has(#page-home-benef.active),
+.workspace:has(#page-home-exp.active),
+.workspace:has(#page-home-report.active) {
+  padding-top: 0 !important;
+}
+.workspace:has(#page-home-exp.active),
+.workspace:has(#page-home-report.active) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+.workspace:has(#page-home-exp.active) #page-home-exp.active,
+.workspace:has(#page-home-report.active) #page-home-report.active {
+  flex: 0 0 auto !important;
+  min-height: auto !important;
+  width: 100% !important;
+}
+#page-home-dashboard .page-inner,
+#page-home-benef .page-inner,
+#page-home-exp .page-inner,
+#page-home-report .page-inner {
+  padding-top: 0 !important;
+  padding: 0 24px 24px 24px !important;
+}
+#page-home-exp .page-header,
+#page-home-report .page-header {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+#page-home-exp .page-inner > *,
+#page-home-report .page-inner > * {
+  margin-top: 0 !important;
+}
+#page-home-exp .page-inner > * + *,
+#page-home-report .page-inner > * + * {
+  margin-top: 12px !important;
+}
+
+/* ========== إصلاح قوي لصفحتي مصروفات المنزل وتقرير مصروفات البيت — يعمل عند الدخول من index.html#home ========== */
+body[data-branch="HOME"] .app-main,
+body:has(#page-home-exp.active) .app-main,
+body:has(#page-home-report.active) .app-main {
+  padding-top: 0 !important;
+}
+body[data-branch="HOME"] .workspace,
+body:has(#page-home-exp.active) .workspace,
+body:has(#page-home-report.active) .workspace {
+  padding-top: 0 !important;
+  padding-bottom: 24px !important;
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+}
+body[data-branch="HOME"] .workspace:has(#page-home-exp.active),
+body[data-branch="HOME"] .workspace:has(#page-home-report.active) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+body[data-branch="HOME"] #page-home-exp.active,
+body[data-branch="HOME"] #page-home-report.active,
+body:has(#page-home-exp.active) #page-home-exp.active,
+body:has(#page-home-report.active) #page-home-report.active {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  flex: none !important;
+  order: 0 !important;
+}
+body[data-branch="HOME"] #page-home-exp .page-inner,
+body[data-branch="HOME"] #page-home-report .page-inner,
+body:has(#page-home-exp.active) #page-home-exp .page-inner,
+body:has(#page-home-report.active) #page-home-report .page-inner {
+  padding: 0 24px 24px 24px !important;
+  padding-top: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  min-height: 0 !important;
+}
+body[data-branch="HOME"] #page-home-exp .page-header,
+body[data-branch="HOME"] #page-home-report .page-header,
+body:has(#page-home-exp.active) #page-home-exp .page-header,
+body:has(#page-home-report.active) #page-home-report .page-header {
+  margin: 0 0 12px 0 !important;
+  padding: 0 0 8px 0 !important;
+}
+body[data-branch="HOME"] #page-home-exp .form-page-container,
+body[data-branch="HOME"] #page-home-report .report-filter-bar,
+body:has(#page-home-exp.active) #page-home-exp .form-page-container,
+body:has(#page-home-report.active) #page-home-report .report-filter-bar {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+body[data-branch="HOME"] #page-home-exp .report-table-container,
+body[data-branch="HOME"] #page-home-report .report-table-container,
+body:has(#page-home-exp.active) #page-home-exp .report-table-container,
+body:has(#page-home-report.active) #page-home-report .report-table-container {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+

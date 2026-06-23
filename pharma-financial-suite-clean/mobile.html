@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="rtl-mode">
+<head>
+  <meta charset="UTF-8">
+  <title>Pharma Financial Suite - Mobile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- iOS Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pharma Finance">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#7A1020">
+  
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  
+  <!-- Clean reset styles -->
+  <style>
+    html, body {
+      background: #ffffff !important;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    .screen {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body::before,
+    body::after {
+      display: none !important;
+    }
+  </style>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Mobile Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/luxury-ui.css">
+  <link rel="stylesheet" href="assets/css/mobile.css">
+  <link rel="stylesheet" href="assets/css/pharma-luxury-final.css">
+  <link rel="stylesheet" href="assets/css/header-table-restore.css">
+  
+  <!-- Supabase: same config as index (supabase-config.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('ServiceWorker registered:', registration);
+          })
+          .catch((error) => {
+            console.log('ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <img src="assets/img/logo.png" alt="Logo" class="splash-logo">
+      <div class="splash-title">Pharma Financial Suite</div>
+      <div class="splash-subtitle">Premium Financial Management</div>
+      <div class="splash-loader">
+        <div class="splash-progress-bar">
+          <div class="splash-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="screen-login" class="screen active">
+    <div class="mobile-login-container">
+      <div class="mobile-login-header">
+        <img src="assets/img/logo.png" alt="Logo" class="mobile-login-logo">
+        <h1 class="mobile-login-title">Dr. Magdy Hamdan</h1>
+        <p class="mobile-login-subtitle">Pharmacies</p>
+        <p class="mobile-login-desc">Financial Management System</p>
+      </div>
+      
+      <form id="login-form" class="mobile-login-form">
+        <div class="mobile-form-group">
+          <label class="mobile-form-label">👤 Username</label>
+          <input 
+            id="login-username" 
+            type="text" 
+            autocomplete="off" 
+            class="mobile-form-input"
+            placeholder="Enter your username"
+          >
+        </div>
+        
+        <div class="mobile-form-group">
+          <label class="mobile-form-label">🔒 Password</label>
+          <input 
+            id="login-password" 
+            type="password" 
+            class="mobile-form-input"
+            placeholder="Enter your password"
+          >
+        </div>
+        
+        <label class="mobile-faceid-opt-in">
+          <input type="checkbox" id="faceid-opt-in" checked>
+          <span>استخدم Face ID في المرات القادمة</span>
+        </label>
+        
+        <button type="submit" class="mobile-submit-btn">
+          <span>Sign In</span>
+          <span class="btn-icon">→</span>
+        </button>
+        
+        <button type="button" id="mobile-faceid-btn" class="mobile-faceid-btn" style="display:none" aria-label="افتح بـ Face ID">
+          <span class="faceid-icon">🔐</span>
+          <span>افتح بـ Face ID</span>
+        </button>
+      </form>
+      
+      <p class="mobile-login-use-password" id="mobile-use-password-link" style="display:none">
+        <button type="button" class="mobile-link-btn">تسجيل الدخول بالباسوورد</button>
+      </p>
+      
+      <div class="mobile-login-footer">
+        <p>First time? Use any username, it will be stored locally on this device only.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANCH SELECTION SCREEN -->
+  <div id="screen-branch-select" class="screen">
+    <div class="mobile-branch-select">
+      <div class="mobile-branch-header">
+        <img src="assets/img/logo.png" alt="Logo" class="mobile-branch-logo">
+        <h1>Select Branch</h1>
+        <p>Choose a pharmacy branch or home wallet</p>
+      </div>
+      <div class="mobile-branch-grid" id="branch-select-buttons">
+        <!-- Buttons will be generated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <div id="operation-modal-root" class="operation-modal-root" aria-hidden="true">
+    <div class="operation-modal-backdrop" id="operation-modal-backdrop" aria-hidden="true"></div>
+    <div class="operation-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="operation-modal-title">
+      <header class="operation-modal-header">
+        <h2 id="operation-modal-title" class="operation-modal-title">—</h2>
+        <button type="button" class="operation-modal-close" id="operation-modal-close-btn" aria-label="إغلاق">&times;</button>
+      </header>
+      <div id="operation-modal-body" class="operation-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- APP SCREEN -->
+  <div id="screen-app" class="screen">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="btn-menu" class="mobile-menu-btn">☰</button>
+      <div class="mobile-header-content">
+        <div class="mobile-header-title">
+          <span id="mobile-branch-name" class="mobile-branch-badge">None</span>
+        </div>
+        <!-- النقدية المتاحة جوه الهيدر مش floating -->
+        <div id="cash-pill" class="cash-pill" aria-label="النقدية المتاحة" style="display:none;">
+          <span class="cash-pill__label">نقدية</span>
+          <span class="cash-pill__value" id="global-cash-value">0.00</span>
+          <span class="cash-pill__currency">EGP</span>
+        </div>
+      </div>
+      <button id="btn-logout" class="mobile-logout-btn">⏏</button>
+    </header>
+
+    <!-- Mobile Sidebar (Drawer) -->
+    <div id="mobile-sidebar" class="mobile-sidebar">
+      <div class="mobile-sidebar-header">
+        <h3>Menu</h3>
+        <button id="btn-close-sidebar" class="mobile-close-btn">✕</button>
+      </div>
+      <div class="mobile-sidebar-content" id="mobile-sidebar-nav">
+        <!-- Navigation will be generated dynamically -->
+      </div>
+    </div>
+    <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="mobile-main-content" id="mobile-main-scroll">
+      <div class="mobile-main-content-inner">
+        <!-- Pull-to-refresh indicator (like Facebook) -->
+        <div id="mobile-pull-to-refresh" class="pull-to-refresh-indicator" aria-hidden="true">
+          <div class="ptr-spinner"></div>
+          <span class="ptr-text" data-idle="اسحب للتحديث" data-pull="أفلت للتحديث" data-loading="جاري التحديث..."></span>
+        </div>
+        <!-- All pages will be rendered here -->
+        <div id="mobile-page-container">
+          <!-- Pages will be dynamically inserted here by app.js -->
+          <!-- The pages from index.html will be cloned here when needed -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+      <button class="mobile-nav-item active" data-page="page-dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </button>
+      <button class="mobile-nav-item" data-page="page-sales-entry">
+        <span class="nav-icon">💰</span>
+        <span class="nav-label">Sales</span>
+      </button>
+      <button class="mobile-nav-item" data-page="page-purch-invoice">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">Purchases</span>
+      </button>
+      <button class="mobile-nav-item" data-page="page-sup-manage">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">Suppliers</span>
+      </button>
+      <button class="mobile-nav-item" data-page="page-cash-out">
+        <span class="nav-icon">🏦</span>
+        <span class="nav-label">Treasury</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="mobile-toast" class="mobile-toast"></div>
+
+  <!-- Loading Overlay -->
+  <div id="mobile-loading" class="mobile-loading">
+    <div class="mobile-loading-spinner"></div>
+    <div class="mobile-loading-text">Loading...</div>
+  </div>
+
+  <!-- Include the main app JavaScript -->
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/report-builders.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <!-- Script to load pages from index.html after first paint (faster perceived load) -->
+  <script>
+    (function() {
+      function loadPages() {
+        const pageContainer = document.getElementById('mobile-page-container');
+        if (!pageContainer) return;
+        fetch('index.html')
+          .then(response => response.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const pages = doc.querySelectorAll('section.page, section[id^="page-"]');
+            pages.forEach(page => {
+              const cloned = page.cloneNode(true);
+              cloned.id = page.id;
+              cloned.classList.add('mobile-page');
+              pageContainer.appendChild(cloned);
+            });
+          })
+          .catch(function() {});
+      }
+      if (typeof requestIdleCallback !== 'undefined') {
+        requestIdleCallback(loadPages, { timeout: 2000 });
+      } else {
+        setTimeout(loadPages, 100);
+      }
+    })();
+  </script>
+  
+  <script src="assets/js/mobile.js"></script>
+</body>
+</html>
+

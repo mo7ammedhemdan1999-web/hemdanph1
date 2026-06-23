@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="rtl-mode">
+<head>
+  <script>
+  window.__FIXED_BRANCH = 'ALL_BRANCHES';
+  window.__FIXED_ALL_BRANCHES_PAGE = 'page-all-branches';
+  </script>
+  <meta charset="UTF-8">
+  <title>كل الفروع - Pharma Financial Suite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#7A1020">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <style>
+    html, body { background: #FBF7F7 !important; margin: 0; padding: 0; height: 100%; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/login-pro.css">
+  <link rel="stylesheet" href="assets/css/luxury-ui.css">
+  <link rel="stylesheet" href="assets/css/forms-organized.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(function() {});
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-background-pattern"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrapper">
+        <img src="assets/img/logo.png" alt="Logo" class="splash-logo">
+      </div>
+      <div class="splash-title-wrapper">
+        <div class="splash-title">كل الفروع</div>
+        <div class="splash-subtitle">All Branches Dashboard</div>
+      </div>
+      <div class="splash-loader-wrapper">
+        <div class="splash-progress-bar"><div class="splash-progress-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-login" class="screen active">
+    <section id="page-login">
+      <div class="pro-login-wrapper">
+        <div class="pro-login-hero">
+          <div class="hero-background"><div class="hero-gradient"></div><div class="hero-pattern"></div></div>
+          <div class="hero-content">
+            <div class="hero-logo"><img src="assets/img/logo.png" alt="Logo" class="hero-logo-img"></div>
+            <h1 class="hero-title"><span class="hero-title-main">كل الفروع</span><span class="hero-title-sub">لوحة مجمعة</span></h1>
+            <p class="hero-description">نفس البيانات والحسابات من فروع الصيدليات</p>
+          </div>
+        </div>
+        <div class="pro-login-form-side">
+          <div class="pro-login-form-container">
+            <div class="pro-form-header">
+              <h2 class="pro-form-title" data-i18n="signIn">تسجيل الدخول</h2>
+              <p class="pro-form-subtitle">ادخل للوصول إلى لوحة كل الفروع</p>
+            </div>
+            <form id="login-form" class="pro-login-form">
+              <div class="pro-form-group">
+                <label class="pro-form-label" data-i18n="username">اسم المستخدم</label>
+                <div class="pro-input-wrapper">
+                  <input id="login-username" type="text" autocomplete="off" class="pro-form-input" placeholder="اسم المستخدم">
+                </div>
+              </div>
+              <div class="pro-form-group">
+                <label class="pro-form-label" data-i18n="password">كلمة المرور</label>
+                <div class="pro-input-wrapper">
+                  <input id="login-password" type="password" class="pro-form-input" placeholder="كلمة المرور">
+                </div>
+              </div>
+              <button type="submit" class="pro-submit-button" data-i18n="enterWorkspace">دخول</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="screen-app" class="screen">
+    <section id="page-branch-select" class="full-branch-select" style="display:none;">
+      <div class="branch-shell"><div class="branch-panel"><div id="branch-select-buttons"></div></div></div>
+    </section>
+
+    <div id="app-shell" class="app-shell">
+      <header class="app-header">
+        <button id="btn-sidebar-toggle" class="header-menu-toggle" type="button">☰</button>
+        <div class="header-left">
+          <img id="app-logo" src="assets/img/logo.png" alt="Logo" class="app-logo">
+          <div class="header-titles">
+            <div class="header-system-name">كل الفروع</div>
+            <div class="header-system-subtitle">All Branches Dashboard</div>
+          </div>
+        </div>
+        <div class="header-center">
+          <span class="header-branch-label">الوضع:</span>
+          <span id="branch-name-label" class="branch-pill">كل الفروع</span>
+          <a href="index.html" class="btn btn-outline" style="margin-right:8px;">العودة للتطبيق الرئيسي</a>
+        </div>
+        <div class="header-right">
+          <button id="btn-logout" class="header-icon-btn" type="button">⏏ خروج</button>
+        </div>
+      </header>
+      <div class="app-body">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <nav class="app-sidebar" id="app-sidebar">
+          <div class="sidebar-search-box" style="display:none;"></div>
+          <div class="sidebar-brand">
+            <div class="mini-logo">P</div>
+            <div>
+              <div class="sidebar-title-main">كل الفروع</div>
+              <div class="sidebar-title-sub">All Branches</div>
+            </div>
+          </div>
+          <div class="sidebar-groups">
+            <div class="sidebar-group open" data-sidebar-group="allb">
+              <button class="sidebar-group-header" type="button">
+                <span class="sidebar-icon">📊</span>
+                <span class="sidebar-label">لوحة كل الفروع</span>
+                <span class="sidebar-chevron">▾</span>
+              </button>
+              <div class="sidebar-group-body">
+                <button class="sidebar-item" type="button" data-page-id="page-all-branches"><span data-i18n="allBranchesDashboard">لوحة تحكم جميع الفروع</span></button>
+                <button class="sidebar-item" type="button" data-page-id="page-all-branches-financial"><span>التقارير المالية</span></button>
+              </div>
+            </div>
+            <div class="sidebar-group" data-sidebar-group="system">
+              <button class="sidebar-group-header" type="button">
+                <span class="sidebar-icon">⚙</span>
+                <span class="sidebar-label">الإعدادات</span>
+                <span class="sidebar-chevron">▾</span>
+              </button>
+              <div class="sidebar-group-body">
+                <button class="sidebar-item" type="button" data-page-id="page-settings"><span>الإعدادات</span></button>
+                <button class="sidebar-item" type="button" data-page-id="page-users" id="sidebar-users"><span>المستخدمون</span></button>
+              </div>
+            </div>
+            <div class="sidebar-group">
+              <a href="index.html" class="sidebar-group-header" style="text-decoration:none;color:inherit;display:block;">
+                <span class="sidebar-icon">←</span>
+                <span class="sidebar-label">العودة للتطبيق الرئيسي</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+        <main class="app-main">
+          <div class="workspace">
+
+          <!-- ALL BRANCHES DASHBOARD -->
+          <section id="page-all-branches" class="page">
+            <div class="page-inner">
+              <div class="allb-total-cash-card" id="allb-total-cash-card">
+                <div class="allb-total-cash-title">النقدية المتاحة (إجمالي الفروع)</div>
+                <div class="allb-total-cash-value">
+                  <span id="allbTotalCashValue">0.00</span>
+                  <span class="egp">EGP</span>
+                </div>
+                <div class="allb-total-cash-sub">قطور + بلتاج + سماتاي</div>
+              </div>
+
+              <div class="allb-cash-table-card" id="allb-cash-table-card">
+                <div class="allb-cash-table-title">النقدية المتاحة حسب الفرع</div>
+                <div class="allb-cash-table-wrap">
+                  <table class="allb-cash-table">
+                    <thead>
+                      <tr>
+                        <th>الفرع</th>
+                        <th class="num">النقدية المتاحة</th>
+                      </tr>
+                    </thead>
+                    <tbody id="allbCashRows"></tbody>
+                    <tfoot>
+                      <tr class="total">
+                        <td>الإجمالي</td>
+                        <td class="num"><span id="allbCashTotal">0.00</span> <small>EGP</small></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+
+              <div class="section-box dashboard-filters">
+                <div class="dashboard-filter-header">
+                  <div>
+                    <h3 class="filter-title" data-i18n="allBranchesDashboard">لوحة تحكم جميع الفروع</h3>
+                    <p class="filter-subtitle" data-i18n="allBranchesSubtitle">نظرة عامة مجمعة على أداء الفروع</p>
+                  </div>
+                  <div class="header-actions">
+                    <button class="btn-print-page btn btn-outline" onclick="printAllBranchesPage()">
+                      <span class="icon">🖨</span>
+                      <span data-i18n="print">طباعة</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="dashboard-filter-controls">
+                  <div class="field branch-select-field">
+                    <label data-i18n="selectBranchLabel">اختر الفرع:</label>
+                    <select id="all-branches-branch-select">
+                      <option value="ALL">جميع الفروع</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="fromDate">من تاريخ</label>
+                    <input type="date" id="all-branches-from-date">
+                  </div>
+                  <div class="field">
+                    <label data-i18n="toDate">إلى تاريخ</label>
+                    <input type="date" id="all-branches-to-date">
+                  </div>
+                  <div class="filter-actions">
+                    <button type="button" class="btn btn-outline quick-filter" id="all-branches-filter-today" data-i18n="today">اليوم</button>
+                    <button type="button" class="btn btn-outline quick-filter" id="all-branches-filter-month" data-i18n="thisMonth">هذا الشهر</button>
+                    <button type="button" class="btn btn-outline quick-filter" id="all-branches-filter-year" data-i18n="thisYear">هذه السنة</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dashboard-kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="salesCol">المبيعات</span>
+                    <div class="kpi-icon">💰</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-sum-sales">0.00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="purchases">المشتريات</span>
+                    <div class="kpi-icon">📦</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-sum-purchases">0.00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="expenses">المصروفات</span>
+                    <div class="kpi-icon">💸</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-sum-expenses">0.00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-label" data-i18n="netProfit">الربح الصافي</span>
+                    <div class="kpi-icon">📈</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-profit-net">0.00</div>
+                </div>
+                <div class="kpi-card" style="border-top: 3px solid #C9A84C;">
+                  <div class="kpi-header">
+                    <span class="kpi-label">الربح المتوقع <small style="font-size:10px;font-weight:500;color:#b45309;">(25% من المبيعات)</small></span>
+                    <div class="kpi-icon">✨</div>
+                  </div>
+                  <div class="kpi-value" id="all-branches-expected-profit" style="color:#b45309;">0.00</div>
+                </div>
+              </div>
+
+              <div class="dashboard-grid">
+                <div class="dashboard-panel panel-scrollable">
+                  <h3 class="dashboard-panel-title" style="margin-bottom: 16px;" data-i18n="supplierAnalysis">تحليل الموردين للفترة المحددة</h3>
+                  <div class="table-responsive">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                      <thead>
+                        <tr style="background: var(--bg-soft);">
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: right; font-weight: 600;" data-i18n="supplierNameCol">اسم المورد</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="openingBalanceCol">أول المدة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodPurchases">مشتريات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodPayments">تسديدات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="periodReturns">مرتجعات الفترة</th>
+                          <th style="padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: center; font-weight: 600;" data-i18n="remainingBalance">الرصيد المتبقي</th>
+                        </tr>
+                      </thead>
+                      <tbody id="all-branches-suppliers-body">
+                        <tr>
+                          <td colspan="6" style="text-align: center; padding: 20px; color: var(--muted);" data-i18n="choosePeriod">اختر فترة لعرض البيانات</td>
+                        </tr>
+                      </tbody>
+                      <tfoot>
+                        <tr style="background: var(--bg-soft); font-weight: 600;">
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: right;" data-i18n="total">الإجمالي</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-opening">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-purchases">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-payments">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-returns">0.00</td>
+                          <td style="padding: 10px 8px; border-top: 2px solid var(--border); text-align: center;" id="all-branches-suppliers-total-closing">0.00</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                </div>
+                <div class="dashboard-panel">
+                  <h3 class="dashboard-panel-title" style="margin-bottom: 8px;" data-i18n="summaryReportAllBranches">التقرير الملخص (جميع الفروع)</h3>
+                  <div class="summary-box">
+                    <div class="summary-row">
+                      <span data-i18n="transferToExternalTreasury">تحويل للخزينة الخارجية</span>
+                      <span id="all-branches-sum-out-transfer">0.00</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row">
+                      <span data-i18n="grossProfit">الربح الإجمالي</span>
+                      <span id="all-branches-profit-basic">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                      <span data-i18n="remainingProfit">الربح المتبقي</span>
+                      <span id="all-branches-remaining-profit">0.00</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row">
+                      <span data-i18n="stockDifference">فرق المخزون</span>
+                      <span id="all-branches-stock-diff">0.00</span>
+                    </div>
+                    <div class="summary-row highlight">
+                      <span data-i18n="grossProfit">الربح الإجمالي</span>
+                      <span id="all-branches-gp-value">0.00</span>
+                    </div>
+                    <div class="summary-row highlight">
+                      <span data-i18n="netProfit">الربح الصافي</span>
+                      <span id="all-branches-np-value">0.00</span>
+                    </div>
+                    <div class="summary-row" style="background:rgba(201,168,76,.12);border-radius:6px;padding:8px 10px;margin-top:6px;">
+                      <span style="font-weight:700;color:#b45309;">✨ الربح المتوقع (25%)</span>
+                      <span id="all-branches-expected-profit-summary" style="font-weight:800;color:#b45309;">0.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ALL BRANCHES — FINANCIAL REPORTS (مطابقة لصفحة التقارير المالية بالفروع الفردية) -->
+          <section id="page-all-branches-financial" class="page">
+            <header class="page-header">
+              <div class="page-header-main">
+                <h2>📈 <span>التقارير المالية — جميع الفروع</span></h2>
+                <p>الربح الإجمالي / الصافي والربح المتوقع بناءً على المبيعات والمشتريات والمصروفات لكل الفروع مجمّعة</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn-print-page" id="btn-print-all-branches-financial" onclick="printAllBranchesFinancialReport()">
+                  <span class="icon">🖨</span>
+                  <span>طباعة</span>
+                </button>
+              </div>
+            </header>
+            <div class="page-inner">
+              <div class="profit-filter-bar">
+                <button class="profit-filter-btn active" data-period-mode="weekly" data-allb-financial="1">أسبوعي</button>
+                <button class="profit-filter-btn" data-period-mode="monthly" data-allb-financial="1">شهري</button>
+                <button class="profit-filter-btn" data-period-mode="yearly" data-allb-financial="1">سنوي</button>
+                <select id="all-branches-financial-period-select"></select>
+              </div>
+              <div class="form-card">
+                <div class="section-title">الفترة</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>من تاريخ</label>
+                    <input type="date" id="all-branches-financial-from">
+                  </div>
+                  <div class="field">
+                    <label>إلى تاريخ</label>
+                    <input type="date" id="all-branches-financial-to">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="button" id="btn-calc-all-branches-financial">حساب</button>
+                </div>
+              </div>
+
+              <div id="all-branches-financial-summary" style="margin-top: 1.5rem;"></div>
+            </div>
+          </section>
+
+          <section id="page-settings" class="page">
+            <header class="page-header"><div class="page-header-main"><h2>⚙️ الإعدادات</h2><p>إعدادات النظام والمزامنة</p></div></header>
+            <div class="page-inner">
+              <div class="form-card"><div class="section-title">System Identity</div><div class="form-grid"><div class="field"><label>Organization Name</label><input id="settings-company-name"></div><div class="field"><label>System Name</label><input id="settings-app-name"></div></div><div style="margin-top:10px;"><strong>Preview:</strong><div id="settings-identity-preview" style="margin-top:6px;">—</div></div></div>
+              <div class="form-card"><div class="section-title">اللغة</div><div class="row"><label><input type="radio" name="settings-lang" value="ar"> العربية</label><label><input type="radio" name="settings-lang" value="en"> English</label></div></div>
+              <div class="form-card"><div class="section-title">Logo</div><div class="form-grid"><div class="field"><label>Logo URL</label><input id="settings-logo-url" placeholder="assets/img/logo.png"></div><div class="field"><label>Preview</label><img id="settings-logo-preview" style="height:64px;width:64px;border-radius:18px;object-fit:cover;" alt="Logo Preview"></div></div></div>
+              <div class="form-card"><div class="section-title">Theme</div><div class="row"><label><input type="radio" name="settings-theme" value="light"> Light</label><label><input type="radio" name="settings-theme" value="teal"> Teal</label></div></div>
+              <div class="form-card"><div class="section-title">حد تنبيه الخزنة</div><div class="form-grid"><div class="field"><label>حد تنبيه الخزنة</label><input type="number" id="settings-treasury-limit" step="0.01" placeholder="200"></div></div></div>
+              <div class="form-card"><div class="section-title">🔄 المزامنة والنسخ الاحتياطي</div><div style="margin-bottom: 16px;">
+                <div id="sync-status" style="display:none; padding: 12px; background: #f5f5f5; border-radius: 6px; margin-bottom: 12px;"><div style="display: flex; align-items: center; justify-content: space-between;"><span>حالة المزامنة: <strong id="sync-status-text">غير مفعّل</strong></span><button class="btn btn-sm" type="button" id="btn-sync-now" style="display: none;">مزامنة الآن</button></div><div id="sync-last-update" style="font-size: 0.85em; color: #888; margin-top: 6px;"></div></div>
+                <div id="sync-inputs-grid" class="form-grid" style="display:none; margin-bottom: 12px;"><div class="field"><label>Supabase URL</label><input type="text" id="supabase-url" placeholder="https://...supabase.co"></div><div class="field"><label>Supabase ANON Key</label><input type="text" id="supabase-anon" placeholder="sb_..."></div><div class="field"><label>Workspace ID</label><input type="text" id="workspace-id" placeholder="ws_..."></div></div>
+                <div id="sync-buttons-row" style="display:none; gap: 8px; flex-wrap: wrap;"><button class="btn btn-primary" type="button" id="btn-enable-sync">تفعيل المزامنة</button><button class="btn btn-outline" type="button" id="btn-disable-sync" style="display: none;">إيقاف المزامنة</button><button class="btn btn-outline" type="button" id="btn-test-sync">اختبار الاتصال</button></div>
+                <div style="margin-top: 16px;"><h4>النسخ الاحتياطي التلقائي</h4><div id="auto-backup-status" style="font-size: 0.9em; color: #666;"></div><button class="btn btn-outline" type="button" id="btn-restore-backup">استعادة آخر نسخة احتياطية</button></div>
+                <div style="margin-top: 16px;"><h4>النسخ الاحتياطية الأونلاين</h4><button id="btn-refresh-online-backups" class="btn btn-sm btn-outline" type="button">تحديث القائمة</button><div id="online-backups-status" style="font-size: 0.9em; color: #666;"></div><table class="data-table" style="width:100%"><thead><tr><th>التاريخ</th><th>الحجم</th><th>إجراءات</th></tr></thead><tbody id="backup-list-tbody"><tr><td colspan="3" style="text-align:center;">اضغط تحديث</td></tr></tbody></table></div>
+              </div></div>
+              <div class="form-actions"><button class="btn btn-primary" type="button" id="settings-save-btn">Save Settings</button><button class="btn btn-outline" type="button" id="settings-reset-btn">Restore Default</button></div>
+            </div>
+          </section>
+
+          <!-- USERS (minimal for sidebar) -->
+          <section id="page-users" class="page" data-page="users">
+            <header class="page-header"><div class="page-header-main"><h2 class="page-title">المستخدمون</h2><p class="page-subtitle">إضافة وتعديل صلاحيات المستخدمين</p></div></header>
+            <div class="page-inner page-body">
+              <div class="form-page-container"><div class="form-page-card"><div style="margin-bottom: 1rem;"><button type="button" id="btn-user-new" class="btn btn-outline">New User</button></div>
+              <form id="form-user"><div class="field"><label>Username</label><input id="user-username" type="text" autocomplete="off" required></div><div class="field"><label>Display Name</label><input id="user-displayName" type="text" autocomplete="off" required></div><div class="field"><label>Role</label><select id="user-role"><option value="cashier">كاشير</option><option value="viewer">عرض فقط</option><option value="admin">مدير</option></select></div><div class="field"><label><input id="user-active" type="checkbox" checked> Active</label></div><div class="field"><label>Password</label><input id="user-password" type="password" autocomplete="new-password"></div><div class="form-actions"><button type="submit" class="btn btn-primary">Save User</button><button type="button" id="btn-user-reset" class="btn btn-outline">Cancel</button></div></form>
+              </div></div>
+              <div class="card" style="padding:12px;"><div class="section-title">Users List</div><div class="table-responsive"><table class="table" id="tbl-users"><thead><tr><th>Username</th><th>Display Name</th><th>Role</th><th>Status</th><th>تاريخ الإنشاء</th><th data-i18n="actions">الإجراءات</th></tr></thead><tbody></tbody></table></div></div>
+            </div>
+          </section>
+
+          </div>
+        </main>
+      </div>
+      <footer class="app-statusbar">
+        <div class="status-left"></div>
+        <div class="status-right">
+          <span id="status-alerts"></span>
+          <button class="alerts-btn" id="btn-alerts" title="Alerts">🔔<span class="alerts-badge" id="alerts-badge"></span></button>
+          <button class="status-icon-btn" id="status-settings-btn" title="Settings">⚙</button>
+          <span id="supabase-conn-indicator" class="status-chip" style="margin-left:8px;">غير متصل بـ Supabase</span>
+          <span id="cloud-sync-indicator" class="status-chip" style="display:none; margin-left:8px;">☁ تم تحديث البيانات</span>
+        </div>
+      </footer>
+      <div id="alerts-panel">
+        <div class="alerts-header"><span data-i18n="alerts">Alerts</span><button class="alerts-btn" id="btn-alerts-close" style="font-size:14px;">✕</button></div>
+        <div class="alerts-list" id="alerts-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/report-builders.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

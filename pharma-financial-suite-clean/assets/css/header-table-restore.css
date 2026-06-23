@@ -1,0 +1,185 @@
+/* ================================================================
+   HEADER & TABLE RESTORE — رجوع اللون النبيتي للهيدر ورؤوس الجداول
+   يُحمَّل آخر كل ملفات CSS لضمان الفوز على pharma-luxury-final.css
+   ================================================================ */
+
+:root {
+  --hr-primary:    #7A1020;
+  --hr-primary-dk: #3a0810;
+  --hr-gold:       #C9A84C;
+  --hr-gold-lt:    #e8c97a;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   1) الهيدر العلوي: نبيتي بدرجة متدرجة + خط ذهبي تحته
+   ════════════════════════════════════════════════════════════════ */
+.app-header {
+  background: linear-gradient(135deg, var(--hr-primary) 0%, var(--hr-primary-dk) 100%) !important;
+  border-bottom: 2px solid var(--hr-gold) !important;
+  box-shadow: 0 2px 16px rgba(122,16,32,.25) !important;
+}
+
+.app-header::before {
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,.7), transparent) !important;
+  height: 1px !important;
+}
+
+/* كل نص داخل الهيدر: أبيض وBold وواضح بدون أي استثناء */
+.app-header,
+.app-header * {
+  color: #ffffff !important;
+}
+
+.header-system-name {
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+
+.header-system-subtitle {
+  font-weight: 600 !important;
+  color: rgba(255,255,255,.7) !important;
+}
+
+.header-branch-label {
+  color: rgba(255,255,255,.7) !important;
+}
+
+/* الـ branch pill: خلفية شبه شفافة فوق النبيتي + نص ذهبي واضح */
+.branch-pill {
+  background: rgba(255,255,255,.14) !important;
+  border: 1px solid rgba(201,168,76,.5) !important;
+  color: var(--hr-gold-lt) !important;
+  font-weight: 700 !important;
+}
+.branch-pill-clickable:hover {
+  background: rgba(201,168,76,.22) !important;
+  color: #ffffff !important;
+}
+
+/* أزرار الهيدر (إعدادات، خروج، إلخ) */
+.header-icon-btn {
+  border-color: rgba(255,255,255,.3) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+.header-icon-btn:hover {
+  background: rgba(255,255,255,.15) !important;
+  border-color: rgba(255,255,255,.5) !important;
+}
+
+.header-menu-toggle {
+  color: #ffffff !important;
+}
+.header-menu-toggle:hover {
+  background: rgba(255,255,255,.15) !important;
+}
+
+/* قائمة اختيار الفرع المنسدلة في الهيدر */
+.branch-dropdown-item {
+  color: #2c2c2c !important;
+}
+.branch-dropdown-item:hover {
+  background: rgba(122,16,32,.08) !important;
+  color: var(--hr-primary) !important;
+}
+
+/* avatar المستخدم */
+.header-user-avatar {
+  background: linear-gradient(135deg, var(--hr-gold), var(--hr-gold-lt)) !important;
+  color: var(--hr-primary) !important;
+  font-weight: 800 !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   2) رؤوس الجداول: نبيتي بدرجة متدرجة + نص أبيض Bold واضح
+   ════════════════════════════════════════════════════════════════ */
+thead,
+table thead,
+#page-daily-quick-entry table thead tr {
+  background: linear-gradient(135deg, var(--hr-primary), var(--hr-primary-dk)) !important;
+}
+
+thead tr,
+table thead tr {
+  background: transparent !important;
+}
+
+thead th,
+table thead th {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  background: transparent !important;
+}
+
+/* جدول النقدية في صفحة كل الفروع */
+#page-all-branches .allb-cash-table thead th,
+html:not([data-theme="dark"]) #page-all-branches .allb-cash-table thead th,
+html[data-theme="dark"] #page-all-branches .allb-cash-table thead th {
+  background: linear-gradient(135deg, var(--hr-primary), var(--hr-primary-dk)) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* جدول تقرير مصروفات البيت */
+#page-home-report .report-table-container thead th,
+html:not([data-theme="dark"]) #page-home-report .report-table-container thead th,
+html[data-theme="dark"] #page-home-report .report-table-container thead th {
+  background: linear-gradient(135deg, var(--hr-primary), var(--hr-primary-dk)) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* صفحات الإدخال (مبيعات، مشتريات، إلخ) */
+#page-sales-entry thead th,
+#page-purch-invoice thead th,
+#page-purch-return thead th,
+#page-cash-out thead th,
+#page-daily-quick-entry thead th,
+#page-sup-manage thead th,
+#page-inventory thead th {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   3) صفحة الإدخال — عناوين الصفحة (page-header) نبيتي مع نص أبيض Bold
+   ════════════════════════════════════════════════════════════════ */
+.page-header {
+  background: linear-gradient(135deg, var(--hr-primary) 0%, var(--hr-primary-dk) 100%) !important;
+  border-bottom: 2px solid var(--hr-gold) !important;
+}
+
+.page-header-main h2,
+.page-header-main p,
+.page-header * {
+  color: #ffffff !important;
+}
+
+.page-header-main h2 {
+  font-weight: 800 !important;
+}
+
+.btn-print-page {
+  border-color: rgba(255,255,255,.35) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+.btn-print-page:hover {
+  background: rgba(255,255,255,.15) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   4) الشريط السفلي (status bar) — نفس الهوية النبيتية
+   ════════════════════════════════════════════════════════════════ */
+.app-statusbar {
+  background: linear-gradient(135deg, var(--hr-primary) 0%, var(--hr-primary-dk) 100%) !important;
+}
+.app-statusbar,
+.app-statusbar * {
+  color: #ffffff !important;
+}
+.status-chip {
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(255,255,255,.2) !important;
+  color: #ffffff !important;
+}

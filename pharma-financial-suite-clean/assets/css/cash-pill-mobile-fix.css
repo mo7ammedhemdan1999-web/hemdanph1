@@ -1,0 +1,82 @@
+/* ================================================================
+   CASH PILL — MOBILE FIX
+   على الديسكتوب: يفضل كما هو (fixed bottom-left)
+   على الموبايل:  يتحول لشريط سفلي كامل العرض أنيق ومنسق
+   ================================================================ */
+
+/* ── Desktop: مكانه الأصلي بس نضيفه أحسن شوية ─────────────────── */
+#cash-pill {
+  display: none; /* مخفي افتراضياً — يظهر بعد اللوجن */
+}
+
+body:has(#screen-app.active) #cash-pill {
+  display: flex;
+}
+
+/* ── Mobile: شريط سفلي ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  #cash-pill {
+    /* إعادة تعريف كامل على الموبايل */
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline-start: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-top: 1px solid rgba(201, 168, 76, 0.35) !important;
+
+    /* تصميم الشريط */
+    background: linear-gradient(135deg, #1e0a0f 0%, #2d0f18 100%) !important;
+    padding: 10px 20px !important;
+    gap: 0 !important;
+
+    /* ترتيب المحتوى: label يسار، قيمة يمين */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    box-shadow: 0 -4px 20px rgba(122, 16, 32, 0.25) !important;
+    z-index: 500 !important;
+
+    /* مساحة أمان للـ iPhone home indicator */
+    padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .cash-pill__label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+  }
+
+  /* الجهة اليمنى: الرقم + العملة جنب بعض */
+  .cash-pill__value {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #e8c97a !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1 !important;
+    direction: ltr;
+  }
+
+  .cash-pill__currency {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #C9A84C !important;
+    margin-inline-start: 5px !important;
+    align-self: flex-end !important;
+    padding-bottom: 2px !important;
+  }
+
+  /* عشان الشريط ده مش يغطي آخر محتوى الصفحة */
+  .app-main,
+  .workspace,
+  .mobile-main-content,
+  #mobile-page-container {
+    padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

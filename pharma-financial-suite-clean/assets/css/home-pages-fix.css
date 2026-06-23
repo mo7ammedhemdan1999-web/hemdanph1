@@ -1,0 +1,156 @@
+/**
+ * إصلاح دقيق لصفحتي مصروفات المنزل وتقرير مصروفات البيت (index.html#home).
+ * يُحمّل آخراً ليفرض التنسيق دون أن تطغى عليه أي قاعدة أخرى.
+ */
+
+/* إزالة الخلفية الكحلي الثابتة من html تحت الجدول — تتبع الثيم فقط */
+html:has(body.home-report-or-exp-active) {
+  background: var(--bg) !important;
+}
+
+/* عند كون الفرع البيت: إزالة أي فراغ علوي من الهيكل */
+body[data-branch="HOME"] #app-shell .app-main {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+body[data-branch="HOME"] #app-shell .app-main .workspace {
+  padding-top: 0 !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  padding-bottom: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  align-content: flex-start !important;
+}
+
+/* الصفحتان عند ظهورهما: منع التمدد وبداية المحتوى من أعلى */
+body[data-branch="HOME"] #page-home-exp.active,
+body[data-branch="HOME"] #page-home-report.active {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body[data-branch="HOME"] #page-home-exp .page-header,
+body[data-branch="HOME"] #page-home-report .page-header {
+  margin: 0 !important;
+  padding: 0 0 8px 0 !important;
+  margin-bottom: 8px !important;
+}
+
+body[data-branch="HOME"] #page-home-exp .page-inner,
+body[data-branch="HOME"] #page-home-report .page-inner {
+  padding: 0 24px 24px 24px !important;
+  margin: 0 !important;
+  display: block !important;
+  min-height: 0 !important;
+}
+
+body[data-branch="HOME"] #page-home-exp .form-page-container {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body[data-branch="HOME"] #page-home-report .report-filter-bar {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  padding-top: 0 !important;
+}
+
+body[data-branch="HOME"] #page-home-report .report-summary-card {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+body[data-branch="HOME"] #page-home-report .report-table-container {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* أول عنصر داخل page-inner بدون margin علوي */
+body[data-branch="HOME"] #page-home-exp .page-inner > *:first-child,
+body[data-branch="HOME"] #page-home-report .page-inner > *:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* ========== تقرير مصروفات المنزل + مصروفات المنزل: المحتوى يبدأ من الأعلى والجدول يمتد لتحت ========== */
+/* body.home-report-or-exp-active يُضاف من JS عند عرض إحدى الصفحتين فلا نعتمد على :has() فقط */
+/* منع main و workspace من ملء ارتفاع الشاشة حتى لا يُدفع المحتوى للأسفل فيبدو الجدول «يفتح لفوق» */
+body.home-report-or-exp-active #app-shell .app-main,
+body[data-branch="HOME"] #app-shell .app-main:has(#page-home-report.active),
+body[data-branch="HOME"] #app-shell .app-main:has(#page-home-exp.active) {
+  min-height: 100% !important; /* يملأ الأسفل بلون الثيم فلا يظهر شريط لون غريب */
+  height: auto !important;
+  flex: 0 1 auto !important;
+  align-self: flex-start !important;
+  background: var(--premium-bg, var(--bg)) !important;
+}
+body.home-report-or-exp-active #app-shell .app-main .workspace,
+body[data-branch="HOME"] #app-shell .app-main .workspace:has(#page-home-report.active),
+body[data-branch="HOME"] #app-shell .app-main .workspace:has(#page-home-exp.active) {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  align-content: flex-start !important;
+  background: var(--premium-bg, var(--bg)) !important;
+}
+/* تثبيت الصفحة من الأعلى وعدم دفع الجدول للأسفل */
+body.home-report-or-exp-active #page-home-report.active,
+body.home-report-or-exp-active #page-home-exp.active,
+body[data-branch="HOME"] #page-home-report.active {
+  margin-top: 0 !important;
+  align-self: flex-start !important;
+}
+body.home-report-or-exp-active #page-home-report .page-inner,
+body[data-branch="HOME"] #page-home-report .page-inner {
+  display: block !important;
+}
+/* الجدول يلتصق من تحت الفلتر والملخص ويمتد لتحت فقط */
+body.home-report-or-exp-active #page-home-report .report-table-container,
+body[data-branch="HOME"] #page-home-report .report-table-container {
+  flex: none !important;
+  margin-top: 0 !important;
+  align-self: flex-start !important;
+}
+body.home-report-or-exp-active #page-home-report .report-table-container .table-responsive,
+body[data-branch="HOME"] #page-home-report .report-table-container .table-responsive {
+  overflow-y: auto !important;
+  max-height: 500px !important;
+}
+
+/* ألوان الثيم فقط لأسفل الصفحة (فلتر، ملخص، جدول) حتى لا يظهر لون ثابت */
+body.home-report-or-exp-active #page-home-report .report-filter-bar,
+body.home-report-or-exp-active #page-home-report .report-summary-card,
+body.home-report-or-exp-active #page-home-report .report-table-container,
+body.home-report-or-exp-active #page-home-exp .form-page-container,
+body.home-report-or-exp-active #page-home-exp .section-box,
+body.home-report-or-exp-active #page-home-exp .form-page-card {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+body.home-report-or-exp-active #page-home-report .report-filter-bar .report-filter-bar-title,
+body.home-report-or-exp-active #page-home-report .report-filter-bar .field label,
+body.home-report-or-exp-active #page-home-report .report-summary-card *,
+body.home-report-or-exp-active #page-home-report .report-table-container th,
+body.home-report-or-exp-active #page-home-report .report-table-container td {
+  color: var(--text) !important;
+}
+body.home-report-or-exp-active #page-home-report .report-table-container thead th {
+  background: var(--bg-soft) !important;
+  color: var(--text) !important;
+}
+body.home-report-or-exp-active #page-home-report .report-summary-card .report-summary-item {
+  background: var(--bg-soft) !important;
+}
